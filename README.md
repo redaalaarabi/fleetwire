@@ -20,7 +20,7 @@ argument and its limits.
 
 Written by Reda Alaarabi. The documentation (tutorial, how-to guides,
 reference, explanations and ADRs) is published at
-<https://ai-assistant-kira.github.io/fleetwire/>.
+<https://redaalaarabi.github.io/fleetwire/>.
 
 ```mermaid
 flowchart LR
