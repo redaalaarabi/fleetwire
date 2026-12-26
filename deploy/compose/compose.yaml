@@ -300,7 +300,7 @@ services:
 
   grafana:
     <<: *hardened
-    image: grafana/grafana:12.2.1
+    image: grafana/grafana:13.4.1
     # Grafana keeps its database in /var/lib/grafana. Everything in it comes
     # from provisioning and the environment, so a tmpfs is enough.
     tmpfs: [/tmp, /var/lib/grafana]
