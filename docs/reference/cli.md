@@ -89,6 +89,12 @@ Outside a snap: `-data-dir DIR`, `-config file.json`, `-set key=value`.
   It exits 1 when a seq is missing or duplicated, when a reported gap was
   not recorded, or when a seq above the device's last seq is stored
   (`beyond_last_seq`, a device that lost its state).
-- `fleetwire-chaos run [-scenario a,b] [-devices 2000] [-steady 60s] [-after 60s]`, `fleetwire-chaos list`
+- `fleetwire-chaos run [-scenario a,b] [-devices 2000] [-steady 60s] [-after 60s]`, `fleetwire-chaos list`.
+  `-loadgen-host [user@]host` runs the load generator on another host over
+  ssh (with `-loadgen-metrics`, `-remote-bin`, `-remote-ca`, `-remote-dir`
+  and the stack's address in `-api`, `-device-api` and `-broker`); the
+  results then also list each process's CPU, memory and backlog.
+- `scripts/two-host.sh`: starts the stack and the load generator on two
+  hosts and runs `fleetwire-chaos` ([how to](../how-to/run-failure-tests.md)).
 - `scripts/throughput.sh`: raises the offered load step by step and reports
   the highest rate the backend keeps up with.

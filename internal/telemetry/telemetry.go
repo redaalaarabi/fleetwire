@@ -11,6 +11,7 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"net/http/pprof"
 	"strings"
 	"time"
 
@@ -91,8 +92,22 @@ type AdminServer struct {
 	ln  net.Listener
 }
 
+// AdminOption changes what the admin server serves.
+type AdminOption func(*adminOptions)
+
+type adminOptions struct{ pprof bool }
+
+// WithPprof also serves the runtime profiles under /debug/pprof/. It leaves
+// out /debug/pprof/cmdline, which would hand out the process's arguments,
+// where a password may be.
+func WithPprof() AdminOption { return func(o *adminOptions) { o.pprof = true } }
+
 // NewAdminServer binds addr and builds the handlers.
-func NewAdminServer(ctx context.Context, addr string, reg *prometheus.Registry, probes map[string]Probe) (*AdminServer, error) {
+func NewAdminServer(ctx context.Context, addr string, reg *prometheus.Registry, probes map[string]Probe, opts ...AdminOption) (*AdminServer, error) {
+	var o adminOptions
+	for _, opt := range opts {
+		opt(&o)
+	}
 	var lc net.ListenConfig
 	ln, err := lc.Listen(ctx, "tcp", addr)
 	if err != nil {
@@ -121,6 +136,15 @@ func NewAdminServer(ctx context.Context, addr string, reg *prometheus.Registry, 
 		_, _ = io.WriteString(w, "ready\n")
 	})
 	mux.Handle("GET /metrics", promhttp.HandlerFor(reg, promhttp.HandlerOpts{Registry: reg}))
+	if o.pprof {
+		mux.HandleFunc("GET /debug/pprof/{$}", pprof.Index)
+		mux.HandleFunc("GET /debug/pprof/profile", pprof.Profile)
+		mux.HandleFunc("GET /debug/pprof/symbol", pprof.Symbol)
+		mux.HandleFunc("GET /debug/pprof/trace", pprof.Trace)
+		// The named profiles (heap, goroutine, allocs, block, mutex and
+		// threadcreate) are served by pprof.Index from their own paths.
+		mux.HandleFunc("GET /debug/pprof/{name}", pprof.Index)
+	}
 	return &AdminServer{
 		ln:  ln,
 		srv: &http.Server{Handler: mux, ReadHeaderTimeout: 5 * time.Second},

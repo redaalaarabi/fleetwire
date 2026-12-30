@@ -58,9 +58,21 @@ type Options struct {
 	BrokerURL     string
 	PrometheusURL string
 	ToxiproxyURL  string
+	// LoadgenListen is where the load generator serves metrics and /status.
+	// With LoadgenHost it must be that host's own address, reachable from
+	// here and from Prometheus.
 	LoadgenListen string
-	Scenarios     []string
-	Log           *slog.Logger
+	// LoadgenHost, when set, runs the load generator on that host over SSH
+	// ([user@]host) instead of here, so that simulating the devices does
+	// not share CPUs with the stack. The load generator binary, the CA
+	// bundle and a state directory are on that host (RemoteBin, RemoteCA
+	// and RemoteDir, all absolute paths there).
+	LoadgenHost string
+	RemoteBin   string
+	RemoteCA    string
+	RemoteDir   string
+	Scenarios   []string
+	Log         *slog.Logger
 }
 
 // Row is one line of the results table.
@@ -80,6 +92,9 @@ type Row struct {
 	Note       string    `json:"note,omitempty"`
 	Started    time.Time `json:"started"`
 	Duration   string    `json:"duration"`
+	// Resources is the CPU, memory and backlog of every process, read from
+	// Prometheus over the scenario; empty when it could not be read.
+	Resources []Resource `json:"resources,omitempty"`
 }
 
 type scenario struct {
@@ -153,7 +168,7 @@ var all = []scenario{
 		func(ctx context.Context, r *run) error { return r.compose(ctx, "kill", "-s", "KILL", "ingest-1") },
 		func(ctx context.Context, r *run) error { return r.compose(ctx, "start", "ingest-1") }},
 	{"agent-kill", 10 * time.Second,
-		func(_ context.Context, r *run) error { return r.loadgen.cmd.Process.Signal(syscall.SIGKILL) },
+		func(_ context.Context, r *run) error { return r.loadgen.signal(syscall.SIGKILL) },
 		func(ctx context.Context, r *run) error {
 			<-r.loadgen.done
 			if err := r.startLoadgen(ctx); err != nil {
@@ -185,12 +200,21 @@ type run struct {
 	running int
 	// problems fail the scenario even when the checker passes it.
 	problems []string
+	// stamp and scenarioName name the scenario's directory on the load
+	// generator host.
+	stamp, scenarioName string
+	// loadStart is when every device was running, the start of the window
+	// the resource figures cover.
+	loadStart time.Time
 }
 
 // process is a started command, waited for in the background so that an
 // early exit is seen while the runner polls.
 type process struct {
-	cmd  *exec.Cmd
+	// signal sends sig to the process, wherever it runs.
+	signal func(sig syscall.Signal) error
+	// desc says where it runs, for error messages.
+	desc string
 	done chan struct{}
 	err  error // the result of Wait; read it after done is closed
 }
@@ -208,6 +232,9 @@ func (p *process) exited() bool {
 func Run(ctx context.Context, o Options) ([]Row, error) {
 	bundle, err := os.ReadFile(o.repoPath("deploy/compose/secrets/ca-bundle.pem"))
 	if err != nil {
+		return nil, err
+	}
+	if err := validateRemote(o); err != nil {
 		return nil, err
 	}
 	pool := x509.NewCertPool()
@@ -236,6 +263,7 @@ func Run(ctx context.Context, o Options) ([]Row, error) {
 			return rows, fmt.Errorf("unknown scenario %q (known: %s)", name, strings.Join(Scenarios(), ", "))
 		}
 		r := *base
+		r.stamp, r.scenarioName = stamp, name
 		r.dir = filepath.Join(rawDir, name)
 		r.devDir = filepath.Join(r.dir, "devices")
 		if o.StateDir != "" {
@@ -254,7 +282,7 @@ func Run(ctx context.Context, o Options) ([]Row, error) {
 		o.Log.Info("scenario done", "scenario", name, "pass", row.Pass, "missing", row.Missing, "duplicates", row.Duplicates, "recovery", row.Recovery)
 		// A scenario that could not run is a FAIL row, not an abort: the
 		// remaining scenarios still run.
-		if werr := writeResults(o, stamp, sha, rows); werr != nil {
+		if werr := writeResults(ctx, o, stamp, sha, rows); werr != nil {
 			return rows, werr
 		}
 		if ctx.Err() != nil {
@@ -292,7 +320,7 @@ func (r *run) scenario(ctx context.Context, sc *scenario) (row Row, err error) {
 	}
 	defer func() {
 		if r.loadgen != nil && !r.loadgen.exited() {
-			_ = r.loadgen.cmd.Process.Kill()
+			_ = r.loadgen.signal(syscall.SIGKILL)
 			<-r.loadgen.done
 		}
 		if r.logFile != nil {
@@ -303,6 +331,7 @@ func (r *run) scenario(ctx context.Context, sc *scenario) (row Row, err error) {
 		return row, err
 	}
 	row.Devices = r.running
+	r.loadStart = time.Now()
 	sleep(ctx, r.o.Steady)
 	r.o.Log.Info("injecting fault", "scenario", sc.name, "hold", sc.hold)
 	if err := sc.inject(ctx, r); err != nil {
@@ -324,7 +353,10 @@ func (r *run) scenario(ctx context.Context, sc *scenario) (row Row, err error) {
 	if left := r.o.After - time.Since(faultEnd); left > 0 {
 		sleep(ctx, left)
 	}
-	if err := r.stopLoadgen(); err != nil {
+	// Before the load generator stops: afterwards Prometheus no longer
+	// scrapes it, and its figures belong in the table.
+	row.Resources = r.resources(ctx)
+	if err := r.stopLoadgen(ctx); err != nil {
 		// The load generator exits with an error after writing
 		// results.jsonl when devices did not start; the devices that ran
 		// are still checked, and the row fails.
@@ -340,7 +372,7 @@ func (r *run) scenario(ctx context.Context, sc *scenario) (row Row, err error) {
 	if err != nil {
 		return row, err
 	}
-	return row, r.pruneDevices()
+	return row, r.pruneDevices(ctx)
 }
 
 // pruneDevices deletes the devices' local logs and keys once the checker
@@ -349,7 +381,7 @@ func (r *run) scenario(ctx context.Context, sc *scenario) (row Row, err error) {
 // Docker build contexts as well, used up every inode of the test VM's
 // disk. results.jsonl is kept next to the loadgen log and the checker's
 // report in raw/.
-func (r *run) pruneDevices() error {
+func (r *run) pruneDevices(ctx context.Context) error {
 	results, err := os.ReadFile(filepath.Join(r.devDir, "results.jsonl"))
 	if err != nil {
 		return err
@@ -360,6 +392,11 @@ func (r *run) pruneDevices() error {
 	}
 	if err := os.RemoveAll(r.devDir); err != nil {
 		return fmt.Errorf("prune device state: %w", err)
+	}
+	if r.remote() {
+		if err := r.pruneRemote(context.WithoutCancel(ctx)); err != nil {
+			return err
+		}
 	}
 	if r.o.StateDir != "" {
 		// The run's directory under StateDir goes once its last scenario is
@@ -448,6 +485,9 @@ func (r *run) newTenant(ctx context.Context, name string) error {
 }
 
 func (r *run) startLoadgen(ctx context.Context) error {
+	if r.remote() {
+		return r.startRemoteLoadgen(ctx, r.loadgenArgs(r.o.RemoteCA))
+	}
 	if r.logFile == nil {
 		f, err := os.OpenFile(filepath.Join(r.dir, "loadgen.log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600)
 		if err != nil {
@@ -455,18 +495,14 @@ func (r *run) startLoadgen(ctx context.Context) error {
 		}
 		r.logFile = f
 	}
-	cmd := exec.CommandContext(context.WithoutCancel(ctx), filepath.Join(r.o.BinDir, "fleetwire-loadgen"), "run", //nolint:gosec // G204: our own binary
-		"-devices", strconv.Itoa(r.o.Devices), "-state-dir", r.devDir,
-		"-interval", r.o.Interval.String(), "-readings", strconv.Itoa(r.o.Readings), "-duration", "24h",
-		"-ramp", r.o.Ramp, "-api", r.o.APIURL, "-device-api", r.o.DeviceAPIURL, "-broker", r.o.BrokerURL,
-		"-ca-file", r.o.repoPath("deploy/compose/secrets/ca-bundle.pem"),
-		"-wal-sync", r.o.WALSync, "-drain-timeout", "10m", "-metrics-listen", r.o.LoadgenListen, "-log-level", "warn")
+	cmd := exec.CommandContext(context.WithoutCancel(ctx), filepath.Join(r.o.BinDir, "fleetwire-loadgen"), //nolint:gosec // G204: our own binary
+		append(r.loadgenArgs(r.o.repoPath("deploy/compose/secrets/ca-bundle.pem")), "-state-dir", r.devDir)...)
 	cmd.Env = append(os.Environ(), "FLEETWIRE_TENANT_TOKEN="+r.tenantTok)
 	cmd.Stdout, cmd.Stderr = r.logFile, r.logFile
 	if err := cmd.Start(); err != nil {
 		return fmt.Errorf("start loadgen: %w", err)
 	}
-	p := &process{cmd: cmd, done: make(chan struct{})}
+	p := &process{done: make(chan struct{}), desc: "here", signal: func(sig syscall.Signal) error { return cmd.Process.Signal(sig) }}
 	go func() {
 		p.err = cmd.Wait()
 		close(p.done)
@@ -475,13 +511,32 @@ func (r *run) startLoadgen(ctx context.Context) error {
 	return nil
 }
 
-func (r *run) stopLoadgen() error {
+// loadgenArgs are the load generator's arguments, without -state-dir, which
+// differs between a local and a remote run. ca is the CA bundle's path on
+// the host the load generator runs on.
+func (r *run) loadgenArgs(ca string) []string {
+	return []string{"run",
+		"-devices", strconv.Itoa(r.o.Devices),
+		"-interval", r.o.Interval.String(), "-readings", strconv.Itoa(r.o.Readings), "-duration", "24h",
+		"-ramp", r.o.Ramp, "-api", r.o.APIURL, "-device-api", r.o.DeviceAPIURL, "-broker", r.o.BrokerURL,
+		"-ca-file", ca,
+		"-wal-sync", r.o.WALSync, "-drain-timeout", "10m", "-metrics-listen", r.o.LoadgenListen, "-log-level", "warn"}
+}
+
+func (r *run) stopLoadgen(ctx context.Context) error {
 	if !r.loadgen.exited() {
-		if err := r.loadgen.cmd.Process.Signal(syscall.SIGTERM); err != nil {
+		if err := r.loadgen.signal(syscall.SIGTERM); err != nil {
 			return fmt.Errorf("stop loadgen: %w", err)
 		}
 	}
 	<-r.loadgen.done
+	if r.remote() {
+		// The checker reads results.jsonl here. A failed copy shows up as
+		// a missing file below, or as a checker error.
+		if err := r.fetchRemote(context.WithoutCancel(ctx)); err != nil {
+			r.o.Log.Warn("fetch load generator files", "err", err)
+		}
+	}
 	if err := r.loadgen.err; err != nil {
 		return fmt.Errorf("loadgen exited: %w (see %s)", err, filepath.Join(r.dir, "loadgen.log"))
 	}
@@ -655,7 +710,14 @@ func (r *run) waitDevicesRunning(ctx context.Context, when string) error {
 	deadline := time.Now().Add(15 * time.Minute)
 	for time.Now().Before(deadline) && ctx.Err() == nil {
 		if r.loadgen.exited() {
-			return fmt.Errorf("loadgen exited during start (%v; see %s)", r.loadgen.cmd.ProcessState, filepath.Join(r.dir, "loadgen.log"))
+			if r.remote() {
+				_ = r.fetchRemote(context.WithoutCancel(ctx))
+			}
+			cause := r.loadgen.err
+			if cause == nil {
+				cause = errors.New("exit status 0")
+			}
+			return fmt.Errorf("loadgen (running %s) exited during start (see %s): %w", r.loadgen.desc, filepath.Join(r.dir, "loadgen.log"), cause)
 		}
 		st, err := r.loadgenStats(ctx)
 		if err == nil {

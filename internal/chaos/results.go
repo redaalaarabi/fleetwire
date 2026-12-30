@@ -101,7 +101,7 @@ func stateLocation(o Options) string {
 
 // writeResults writes the table for the scenarios done so far. sha is the
 // commit the run started from (gitSHA).
-func writeResults(o Options, stamp, sha string, rows []Row) error {
+func writeResults(ctx context.Context, o Options, stamp, sha string, rows []Row) error {
 	if err := os.MkdirAll(o.OutDir, 0o750); err != nil {
 		return err
 	}
@@ -111,12 +111,25 @@ func writeResults(o Options, stamp, sha string, rows []Row) error {
 	if o.StateDir != "" {
 		cmdline += " -state-dir " + o.StateDir
 	}
-	md := fmt.Sprintf("# Failure test results %s\n\n- Commit: %#q\n- Machine: %s\n- Command: %#q\n- Load: %d devices, %d reading(s) every %s each, steady %s before and %s after each fault\n- Device state: %s\n\n%s\nRecovery is the time from the end of the fault to the start of the first 30 s in which every device was connected and the p99 end-to-end delay of newly stored readings stayed under 5 s. It is read from Prometheus, which scrapes every 5 s, so it cannot come out below about 5 to 10 s. Devices counts the devices the checker read back; a run with fewer than it asked for fails. Raw logs, results.jsonl and checker reports are in `raw/%s/` (not committed).\n",
-		stamp, sha, Machine(), cmdline, o.Devices, o.Readings, o.Interval, o.Steady, o.After, stateLocation(o), Table(rows), stamp)
+	machine, state := Machine(), stateLocation(o)
+	loadgenHost, loadgenMachine := "", ""
+	if o.LoadgenHost != "" {
+		ctx = context.WithoutCancel(ctx)
+		r := &run{o: o}
+		loadgenMachine = remoteMachine(ctx, r)
+		state = remoteStateLocation(ctx, r)
+		loadgenHost = fmt.Sprintf("- Load generator host: %s (%s)\n", o.LoadgenHost, loadgenMachine)
+		cmdline += " -loadgen-host " + o.LoadgenHost
+	}
+	md := fmt.Sprintf("# Failure test results %s\n\n- Commit: %#q\n- Machine: %s\n%s- Command: %#q\n- Load: %d devices, %d reading(s) every %s each, steady %s before and %s after each fault\n- Device state: %s\n\n%s\nRecovery is the time from the end of the fault to the start of the first 30 s in which every device was connected and the p99 end-to-end delay of newly stored readings stayed under 5 s. It is read from Prometheus, which scrapes every 5 s, so it cannot come out below about 5 to 10 s. Devices counts the devices the checker read back; a run with fewer than it asked for fails. Raw logs, results.jsonl and checker reports are in `raw/%s/` (not committed).\n",
+		stamp, sha, machine, loadgenHost, cmdline, o.Devices, o.Readings, o.Interval, o.Steady, o.After, state, Table(rows), stamp)
+	if rt := ResourceTable(rows); rt != "" {
+		md += "\n## Resources\n\n" + rt + "\nPer process, from Prometheus, over the scenario from the moment every device was running until just before the load generator stopped. CPU is in cores: the mean over that time, and the highest 30 s mean. Memory is the highest resident set size. Backlog is the highest value of the process's own queue; the Kafka figure is the sum over the partitions it owns, sampled every 5 s. n/a means Prometheus had no data.\n"
+	}
 	if err := os.WriteFile(base+".md", []byte(md), 0o644); err != nil { //nolint:gosec // published results
 		return err
 	}
-	js, err := json.MarshalIndent(map[string]any{"commit": sha, "machine": Machine(), "command": cmdline, "rows": rows}, "", "  ")
+	js, err := json.MarshalIndent(map[string]any{"commit": sha, "machine": machine, "loadgen_host": o.LoadgenHost, "loadgen_machine": loadgenMachine, "command": cmdline, "rows": rows}, "", "  ")
 	if err != nil {
 		return err
 	}

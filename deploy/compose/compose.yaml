@@ -244,6 +244,9 @@ services:
     environment: &bridge-env
       <<: [*env, *mqtt-env]
       FLEETWIRE_MQTT_CERT_FILE: /run/secrets/bridge.pem
+      # Set FLEETWIRE_PPROF=true when starting the stack to profile it; the
+      # admin ports below are published on 127.0.0.1 only.
+      FLEETWIRE_PPROF: ${FLEETWIRE_PPROF:-false}
       FLEETWIRE_MQTT_KEY_FILE: /run/secrets/bridge.key
     secrets: [bridge.pem, bridge.key, ca-bundle.pem]
     ports: ["127.0.0.1:9101:9090"]
@@ -269,6 +272,7 @@ services:
       FLEETWIRE_INGEST_WORKERS: "64"
       FLEETWIRE_DATABASE_MAX_CONNS: "72"
       FLEETWIRE_MQTT_CERT_FILE: /run/secrets/ingest.pem
+      FLEETWIRE_PPROF: ${FLEETWIRE_PPROF:-false}
       FLEETWIRE_MQTT_KEY_FILE: /run/secrets/ingest.key
       FLEETWIRE_KEYRING_DIR: /state/keyring
       FLEETWIRE_KEYRING_ROOT_KEY_FILE: /run/secrets/keyring-root.key
