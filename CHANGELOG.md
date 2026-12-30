@@ -6,6 +6,10 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-30
+
+A patch release for a shutdown hang in `fleetwire-ingest`. No migrations.
+
 ### Changed
 
 - The Go module path is now `github.com/redaalaarabi/fleetwire`, and the
@@ -301,7 +305,8 @@ The first release.
 - CI with pinned actions, release builds with GoReleaser, SPDX SBOMs and
   cosign keyless signatures, and Sphinx documentation in the Diátaxis layout.
 
-[Unreleased]: https://github.com/Ai-assistant-KIRA/fleetwire/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/redaalaarabi/fleetwire/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/redaalaarabi/fleetwire/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/Ai-assistant-KIRA/fleetwire/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/Ai-assistant-KIRA/fleetwire/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Ai-assistant-KIRA/fleetwire/releases/tag/v0.1.0
