@@ -122,11 +122,14 @@ broker and the API listeners published on `STACK_ADDR`
 (`deploy/compose/two-host.yaml`), points Prometheus at the load generator
 host, copies `fleetwire-loadgen` and the CA bundle over, and runs
 `fleetwire-chaos run -loadgen-host ...`. The script's header lists the other
-settings (`SCENARIOS`, `REMOTE_DIR`, `LOADGEN_ADDR`); further arguments go to
-`fleetwire-chaos run`.
+settings (`SCENARIOS`, `STACK_BIND`, `REMOTE_DIR`, `LOADGEN_ADDR`); further
+arguments go to `fleetwire-chaos run`. The stack stays published on the
+address after the run: `make down`, or `make up` to bind to 127.0.0.1 again.
 
-- Both hosts need key-based `ssh` from the stack host to the load generator
-  host, the same CPU architecture, and a network where the load generator
+- The stack host needs key-based `ssh` to the load generator host, with its
+  host key already accepted. The two need the same CPU architecture, clocks
+  within 500 ms of each other (the runner refuses otherwise, because the
+  recovery delay is measured across them), and a network where the load generator
   host reaches ports 18883, 8443 and 8444 of the stack host and the stack
   host reaches port 9466 of the load generator host. The load generator's
   `/metrics` and `/status` are plain HTTP: keep that network private.
@@ -138,6 +141,12 @@ settings (`SCENARIOS`, `REMOTE_DIR`, `LOADGEN_ADDR`); further arguments go to
   `results.jsonl` and the load generator's log back for the checker, and
   deletes the devices' state on the load generator host after each check.
   The table names both machines and where the devices' state was.
+- A scenario that fails before its check leaves the devices' state, private
+  keys included, in the remote directory for inspection; the runner's log
+  names it. Delete it when done.
+- If the runner is killed outright (`kill -9`), the load generator keeps
+  running. The next run refuses to start while it answers on port 9466:
+  stop it on that host with `pkill fleetwire-loadgen`.
 
 ## Resources in the results
 
