@@ -9,8 +9,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Changed
 
 - The Go module path is now `github.com/redaalaarabi/fleetwire`, and the
-  repository links in the charms, snap and docs follow it. Releases up to
-  0.2.0 keep their published image names and signing identity.
+  repository links in the charms, snap and docs follow it.
+- The container images are under `ghcr.io/redaalaarabi/`, including the
+  published 0.2.0 images. The charms, the bundle and the release
+  configuration name them there. Releases up to 0.2.0 were signed as
+  `Ai-assistant-KIRA/fleetwire`, so
+  [verify them](docs/how-to/verify-a-release.md) with that identity.
 
 ### Added
 
