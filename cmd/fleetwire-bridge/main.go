@@ -17,6 +17,7 @@ import (
 	"github.com/redaalaarabi/fleetwire/internal/buildinfo"
 	"github.com/redaalaarabi/fleetwire/internal/config"
 	"github.com/redaalaarabi/fleetwire/internal/ingest"
+	"github.com/redaalaarabi/fleetwire/internal/profiling"
 	"github.com/redaalaarabi/fleetwire/internal/svc"
 	"github.com/redaalaarabi/fleetwire/internal/telemetry"
 )
@@ -79,6 +80,9 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		return err
 	}
 	defer rt.Shutdown(ctx)
+	if cfg.Pprof {
+		rt.Profiles = profiling.Handler()
+	}
 	tlsCfg, err := svc.BrokerTLS(cfg.MQTTURL, cfg.MQTTCertFile, cfg.MQTTKeyFile, cfg.MQTTCAFile)
 	if err != nil {
 		return err

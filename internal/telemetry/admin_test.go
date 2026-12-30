@@ -5,6 +5,7 @@ import (
 	"io"
 	"net/http"
 	"testing"
+	"time"
 
 	"github.com/prometheus/client_golang/prometheus"
 )
@@ -38,9 +39,9 @@ func startAdmin(t *testing.T, opts ...AdminOption) *AdminServer {
 	return a
 }
 
-// pprof is off unless asked for: the admin listener is often published to
-// a network, and a profile is not something to hand to whoever can reach it.
-func TestAdminServesNoPprofByDefault(t *testing.T) {
+// Profiles are off unless asked for: the admin listener is often published
+// to a network, and a profile is not something to hand to whoever reaches it.
+func TestAdminServesNoProfilesByDefault(t *testing.T) {
 	a := startAdmin(t)
 	for _, p := range []string{"/debug/pprof/", "/debug/pprof/heap", "/debug/pprof/profile?seconds=1"} {
 		if code, _ := adminGet(t, a, p); code != http.StatusNotFound {
@@ -52,21 +53,26 @@ func TestAdminServesNoPprofByDefault(t *testing.T) {
 	}
 }
 
-func TestAdminPprof(t *testing.T) {
-	a := startAdmin(t, WithPprof())
-	for _, p := range []string{"/debug/pprof/", "/debug/pprof/heap", "/debug/pprof/goroutine", "/debug/pprof/symbol"} {
-		if code, _ := adminGet(t, a, p); code != http.StatusOK {
-			t.Errorf("GET %s = %d, want 200", p, code)
+// A profile still being written must not hold up, or fail, a shutdown.
+func TestShutdownCutsOffAProfile(t *testing.T) {
+	started := make(chan struct{})
+	a := startAdmin(t, WithProfiles(http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		close(started)
+		<-r.Context().Done()
+	})))
+	go func() {
+		req, err := http.NewRequestWithContext(context.WithoutCancel(t.Context()), http.MethodGet, "http://"+a.Addr()+"/debug/pprof/profile", nil)
+		if err != nil {
+			return
 		}
-	}
-	// The command line can hold a password.
-	if code, _ := adminGet(t, a, "/debug/pprof/cmdline"); code != http.StatusNotFound {
-		t.Errorf("GET /debug/pprof/cmdline = %d, want 404", code)
-	}
-	if code, _ := adminGet(t, a, "/debug/pprof/nosuch"); code != http.StatusNotFound {
-		t.Errorf("GET /debug/pprof/nosuch = %d, want 404", code)
-	}
-	if code, _ := adminGet(t, a, "/metrics"); code != http.StatusOK {
-		t.Errorf("GET /metrics = %d", code)
+		if resp, err := http.DefaultClient.Do(req); err == nil {
+			_ = resp.Body.Close()
+		}
+	}()
+	<-started
+	ctx, cancel := context.WithTimeout(t.Context(), 100*time.Millisecond)
+	defer cancel()
+	if err := a.Shutdown(ctx); err != nil {
+		t.Fatalf("shutdown during a profile: %v", err)
 	}
 }

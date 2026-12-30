@@ -11,7 +11,6 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
-	"net/http/pprof"
 	"strings"
 	"time"
 
@@ -88,19 +87,18 @@ type Probe func(ctx context.Context) error
 // AdminServer serves /healthz (process is up), /readyz (every probe passes)
 // and /metrics on a listener that must not be exposed publicly.
 type AdminServer struct {
-	srv *http.Server
-	ln  net.Listener
+	srv       *http.Server
+	ln        net.Listener
+	profiling bool
 }
 
 // AdminOption changes what the admin server serves.
 type AdminOption func(*adminOptions)
 
-type adminOptions struct{ pprof bool }
+type adminOptions struct{ profiles http.Handler }
 
-// WithPprof also serves the runtime profiles under /debug/pprof/. It leaves
-// out /debug/pprof/cmdline, which would hand out the process's arguments,
-// where a password may be.
-func WithPprof() AdminOption { return func(o *adminOptions) { o.pprof = true } }
+// WithProfiles also serves h under /debug/pprof/ (see internal/profiling).
+func WithProfiles(h http.Handler) AdminOption { return func(o *adminOptions) { o.profiles = h } }
 
 // NewAdminServer binds addr and builds the handlers.
 func NewAdminServer(ctx context.Context, addr string, reg *prometheus.Registry, probes map[string]Probe, opts ...AdminOption) (*AdminServer, error) {
@@ -136,18 +134,13 @@ func NewAdminServer(ctx context.Context, addr string, reg *prometheus.Registry, 
 		_, _ = io.WriteString(w, "ready\n")
 	})
 	mux.Handle("GET /metrics", promhttp.HandlerFor(reg, promhttp.HandlerOpts{Registry: reg}))
-	if o.pprof {
-		mux.HandleFunc("GET /debug/pprof/{$}", pprof.Index)
-		mux.HandleFunc("GET /debug/pprof/profile", pprof.Profile)
-		mux.HandleFunc("GET /debug/pprof/symbol", pprof.Symbol)
-		mux.HandleFunc("GET /debug/pprof/trace", pprof.Trace)
-		// The named profiles (heap, goroutine, allocs, block, mutex and
-		// threadcreate) are served by pprof.Index from their own paths.
-		mux.HandleFunc("GET /debug/pprof/{name}", pprof.Index)
+	if o.profiles != nil {
+		mux.Handle("GET /debug/pprof/", o.profiles)
 	}
 	return &AdminServer{
-		ln:  ln,
-		srv: &http.Server{Handler: mux, ReadHeaderTimeout: 5 * time.Second},
+		ln:        ln,
+		profiling: o.profiles != nil,
+		srv:       &http.Server{Handler: mux, ReadHeaderTimeout: 5 * time.Second},
 	}, nil
 }
 
@@ -164,7 +157,13 @@ func (a *AdminServer) Serve() error {
 
 // Shutdown stops the server.
 func (a *AdminServer) Shutdown(ctx context.Context) error {
-	if err := a.srv.Shutdown(ctx); err != nil {
+	err := a.srv.Shutdown(ctx)
+	// A profile can run for longer than a shutdown waits; cutting it off is
+	// not a failure of the service.
+	if a.profiling && errors.Is(err, context.DeadlineExceeded) {
+		err = a.srv.Close()
+	}
+	if err != nil {
 		return fmt.Errorf("admin server shutdown: %w", err)
 	}
 	return nil

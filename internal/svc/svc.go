@@ -43,7 +43,9 @@ type Runtime struct {
 	Registry *prometheus.Registry
 	shutdown func(context.Context) error
 	once     sync.Once
-	pprof    bool
+	// Profiles, when set before Serve, is served under /debug/pprof/ on
+	// the admin listener.
+	Profiles http.Handler
 }
 
 // Start creates the logger, registry and tracer for service.
@@ -57,7 +59,7 @@ func Start(ctx context.Context, service string, c Common, logOut io.Writer) (*Ru
 	if err != nil {
 		return nil, err
 	}
-	return &Runtime{Log: log, Registry: telemetry.NewRegistry(service), shutdown: shutdown, pprof: c.Pprof}, nil
+	return &Runtime{Log: log, Registry: telemetry.NewRegistry(service), shutdown: shutdown}, nil
 }
 
 // Shutdown flushes and stops the trace exporter; later calls do nothing.
@@ -79,8 +81,8 @@ func (r *Runtime) Serve(ctx context.Context, adminAddr string, probes map[string
 	ctx, stop := signal.NotifyContext(ctx, syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
 	var opts []telemetry.AdminOption
-	if r.pprof {
-		opts = append(opts, telemetry.WithPprof())
+	if r.Profiles != nil {
+		opts = append(opts, telemetry.WithProfiles(r.Profiles))
 		r.Log.Warn("serving pprof on the admin listener; keep it off untrusted networks", "admin", adminAddr)
 	}
 	admin, err := telemetry.NewAdminServer(ctx, adminAddr, r.Registry, probes, opts...)
