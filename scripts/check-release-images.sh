@@ -14,7 +14,7 @@ tag=${1:?usage: $0 TAG (for example v0.1.2)}
 version=${tag#v}
 status=0
 for svc in api bridge ingest; do
-  image="ghcr.io/ai-assistant-kira/fleetwire-$svc"
+  image="ghcr.io/redaalaarabi/fleetwire-$svc"
   for f in "charms/fleetwire-$svc-k8s/charmcraft.yaml" charms/bundle.yaml; do
     refs=$(grep -o "$image:[^[:space:]\"']*" "$f" || true)
     if [ -z "$refs" ]; then

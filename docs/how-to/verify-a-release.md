@@ -7,15 +7,29 @@ materials (SPDX, from Syft) is attached for every archive and snap.
 
 You need cosign 3 or later.
 
-## Binaries
+## The signer's identity
+
+The signing certificate names the repository that ran the release workflow,
+as it was called at that moment, and a later rename does not change it.
+Releases up to v0.2.0 were signed as `Ai-assistant-KIRA/fleetwire`, before
+the account was renamed to `redaalaarabi`. Later releases are signed as
+`redaalaarabi/fleetwire`. The downloads and images of every release are
+under `redaalaarabi`.
 
 ```console
 $ VERSION=v0.2.0
-$ BASE=https://github.com/Ai-assistant-KIRA/fleetwire/releases/download/$VERSION
+$ OWNER=Ai-assistant-KIRA   # redaalaarabi for releases after v0.2.0
+$ IDENTITY=https://github.com/$OWNER/fleetwire/.github/workflows/release.yml@refs/tags/$VERSION
+```
+
+## Binaries
+
+```console
+$ BASE=https://github.com/redaalaarabi/fleetwire/releases/download/$VERSION
 $ curl -fLO "$BASE/checksums.txt" -fLO "$BASE/checksums.txt.sigstore.json"
 $ cosign verify-blob \
     --bundle checksums.txt.sigstore.json \
-    --certificate-identity "https://github.com/Ai-assistant-KIRA/fleetwire/.github/workflows/release.yml@refs/tags/$VERSION" \
+    --certificate-identity "$IDENTITY" \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com \
     checksums.txt
 $ curl -fLO "$BASE/fleetwire_${VERSION#v}_linux_amd64.tar.gz"
@@ -42,8 +56,8 @@ that role.
 Image tags have no leading `v`:
 
 ```console
-$ cosign verify "ghcr.io/ai-assistant-kira/fleetwire-api:${VERSION#v}" \
-    --certificate-identity "https://github.com/Ai-assistant-KIRA/fleetwire/.github/workflows/release.yml@refs/tags/$VERSION" \
+$ cosign verify "ghcr.io/redaalaarabi/fleetwire-api:${VERSION#v}" \
+    --certificate-identity "$IDENTITY" \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
