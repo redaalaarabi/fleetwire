@@ -10,7 +10,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/coverage"
+	"github.com/redaalaarabi/fleetwire/internal/coverage"
 )
 
 // Statements of the batch transaction. Tx.SetTenant and Tx.InsertAudit use

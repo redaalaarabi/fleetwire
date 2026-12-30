@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/config"
+	"github.com/redaalaarabi/fleetwire/internal/config"
 )
 
 func serveConfig() apiConfig {

@@ -21,12 +21,12 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/checker"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/keyring"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/loadgen"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/tenantkey"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/wal"
+	"github.com/redaalaarabi/fleetwire/internal/checker"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/keyring"
+	"github.com/redaalaarabi/fleetwire/internal/loadgen"
+	"github.com/redaalaarabi/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/tenantkey"
+	"github.com/redaalaarabi/fleetwire/internal/wal"
 )
 
 func main() {

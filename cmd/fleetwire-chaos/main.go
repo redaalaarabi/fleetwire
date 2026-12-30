@@ -15,8 +15,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/chaos"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/telemetry"
+	"github.com/redaalaarabi/fleetwire/internal/chaos"
+	"github.com/redaalaarabi/fleetwire/internal/telemetry"
 )
 
 func main() {

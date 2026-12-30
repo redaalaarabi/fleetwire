@@ -13,9 +13,9 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/coverage"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store/storetest"
+	"github.com/redaalaarabi/fleetwire/internal/coverage"
+	"github.com/redaalaarabi/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/store/storetest"
 )
 
 // fixture is one tenant with a device, a key, a chunk, a gap and tokens.

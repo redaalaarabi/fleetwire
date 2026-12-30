@@ -13,9 +13,9 @@ import (
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"google.golang.org/protobuf/proto"
 
-	fleetwirev1 "github.com/Ai-assistant-KIRA/fleetwire/internal/gen/fleetwirev1"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/uplinkpb"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/wal"
+	fleetwirev1 "github.com/redaalaarabi/fleetwire/internal/gen/fleetwirev1"
+	"github.com/redaalaarabi/fleetwire/internal/uplinkpb"
+	"github.com/redaalaarabi/fleetwire/internal/wal"
 )
 
 // memPub is an in-memory Publisher: a test double for the MQTT transport,

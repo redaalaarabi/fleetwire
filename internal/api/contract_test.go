@@ -16,8 +16,8 @@ import (
 	"github.com/getkin/kin-openapi/routers/gorillamux"
 	"github.com/google/uuid"
 
-	openapi "github.com/Ai-assistant-KIRA/fleetwire/api"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
+	openapi "github.com/redaalaarabi/fleetwire/api"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
 )
 
 // contract validates every exchange the harness sees against

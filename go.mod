@@ -1,4 +1,4 @@
-module github.com/Ai-assistant-KIRA/fleetwire
+module github.com/redaalaarabi/fleetwire
 
 go 1.27.5
 

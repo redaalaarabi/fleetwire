@@ -22,15 +22,15 @@ import (
 
 	"github.com/exaring/otelpgx"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/backoff"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/config"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/keyring"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/ingest"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/svc"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/telemetry"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/tenantkey"
+	"github.com/redaalaarabi/fleetwire/internal/backoff"
+	"github.com/redaalaarabi/fleetwire/internal/buildinfo"
+	"github.com/redaalaarabi/fleetwire/internal/config"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/keyring"
+	"github.com/redaalaarabi/fleetwire/internal/ingest"
+	"github.com/redaalaarabi/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/svc"
+	"github.com/redaalaarabi/fleetwire/internal/telemetry"
+	"github.com/redaalaarabi/fleetwire/internal/tenantkey"
 )
 
 type ingestConfig struct {

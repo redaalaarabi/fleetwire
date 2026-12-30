@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/store"
 )
 
 // TestPanicFailsOnlyTheAttempt: a handler that panics fails its attempt

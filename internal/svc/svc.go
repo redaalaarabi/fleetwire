@@ -22,10 +22,10 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"golang.org/x/sync/errgroup"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/mqttconn"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/telemetry"
+	"github.com/redaalaarabi/fleetwire/internal/buildinfo"
+	"github.com/redaalaarabi/fleetwire/internal/mqttconn"
+	"github.com/redaalaarabi/fleetwire/internal/pki"
+	"github.com/redaalaarabi/fleetwire/internal/telemetry"
 )
 
 // Common settings of every backend service.

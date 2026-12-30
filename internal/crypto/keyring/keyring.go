@@ -21,8 +21,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/envelope"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/fsutil"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/envelope"
+	"github.com/redaalaarabi/fleetwire/internal/fsutil"
 )
 
 // Keyring wraps and unwraps tenant data keys.

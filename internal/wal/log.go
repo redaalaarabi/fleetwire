@@ -18,7 +18,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/coverage"
+	"github.com/redaalaarabi/fleetwire/internal/coverage"
 )
 
 // SyncMode controls when appended records become durable.

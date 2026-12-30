@@ -23,7 +23,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki"
+	"github.com/redaalaarabi/fleetwire/internal/pki"
 )
 
 // Files written by Generate.

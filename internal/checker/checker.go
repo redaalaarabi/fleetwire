@@ -18,11 +18,11 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/chunks"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/coverage"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/tenantkey"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/wal"
+	"github.com/redaalaarabi/fleetwire/internal/chunks"
+	"github.com/redaalaarabi/fleetwire/internal/coverage"
+	"github.com/redaalaarabi/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/tenantkey"
+	"github.com/redaalaarabi/fleetwire/internal/wal"
 )
 
 // Expectation is what a device says about itself.

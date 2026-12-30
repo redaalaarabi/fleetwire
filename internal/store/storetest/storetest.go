@@ -17,7 +17,7 @@ import (
 	"github.com/testcontainers/testcontainers-go"
 	tcpostgres "github.com/testcontainers/testcontainers-go/modules/postgres"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/store"
 )
 
 // Image is the PostgreSQL version used in tests, Compose and the charm bundle.

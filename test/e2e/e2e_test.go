@@ -30,14 +30,14 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/testutil"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent/collect"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent/config"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/checker"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/keyring"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/tenantkey"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/wal"
+	"github.com/redaalaarabi/fleetwire/internal/agent"
+	"github.com/redaalaarabi/fleetwire/internal/agent/collect"
+	"github.com/redaalaarabi/fleetwire/internal/agent/config"
+	"github.com/redaalaarabi/fleetwire/internal/checker"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/keyring"
+	"github.com/redaalaarabi/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/tenantkey"
+	"github.com/redaalaarabi/fleetwire/internal/wal"
 )
 
 const (

@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/wal"
+	"github.com/redaalaarabi/fleetwire/internal/wal"
 )
 
 func TestDialAddrReachesAWildcardListenerOnLoopback(t *testing.T) {

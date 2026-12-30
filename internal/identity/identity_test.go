@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/identity"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki/devpki"
+	"github.com/redaalaarabi/fleetwire/internal/api"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
+	"github.com/redaalaarabi/fleetwire/internal/identity"
+	"github.com/redaalaarabi/fleetwire/internal/pki/devpki"
 )
 
 // Each enrollment attempt builds its own HTTP client. When the attempt ends

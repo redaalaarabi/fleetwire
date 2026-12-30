@@ -18,8 +18,8 @@ import (
 	"go.opentelemetry.io/otel/trace"
 	"google.golang.org/protobuf/proto"
 
-	fleetwirev1 "github.com/Ai-assistant-KIRA/fleetwire/internal/gen/fleetwirev1"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/mqttconn"
+	fleetwirev1 "github.com/redaalaarabi/fleetwire/internal/gen/fleetwirev1"
+	"github.com/redaalaarabi/fleetwire/internal/mqttconn"
 )
 
 // AckConfig configures the ack publisher.

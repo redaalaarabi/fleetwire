@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Please do not open a public issue. Report it privately through
-[GitHub security advisories](https://github.com/Ai-assistant-KIRA/fleetwire/security/advisories/new),
+[GitHub security advisories](https://github.com/redaalaarabi/fleetwire/security/advisories/new),
 or by e-mail to redaalaarabi@gmail.com with "fleetwire security" in the
 subject.
 

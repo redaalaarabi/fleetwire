@@ -10,7 +10,7 @@ import (
 
 	"golang.org/x/time/rate"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/lru"
+	"github.com/redaalaarabi/fleetwire/internal/lru"
 )
 
 // limiter keeps one token bucket per key (a token ID, or a client network

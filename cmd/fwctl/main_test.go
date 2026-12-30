@@ -16,8 +16,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki/devpki"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
+	"github.com/redaalaarabi/fleetwire/internal/pki/devpki"
 )
 
 // fwctl drives a real API (real PostgreSQL, real TLS).

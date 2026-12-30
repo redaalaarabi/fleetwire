@@ -24,10 +24,10 @@ import (
 	"github.com/google/uuid"
 	"golang.org/x/sync/singleflight"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/envelope"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/keyring"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/lru"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/envelope"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/keyring"
+	"github.com/redaalaarabi/fleetwire/internal/lru"
+	"github.com/redaalaarabi/fleetwire/internal/store"
 )
 
 // Rotation limits (ADR-0007). 2^24 random-nonce seals per key keeps the

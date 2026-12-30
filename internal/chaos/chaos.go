@@ -33,8 +33,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/backoff"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/loadgen"
+	"github.com/redaalaarabi/fleetwire/internal/backoff"
+	"github.com/redaalaarabi/fleetwire/internal/loadgen"
 )
 
 // Options for a chaos run.

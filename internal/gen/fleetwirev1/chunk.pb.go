@@ -169,7 +169,7 @@ const file_fleetwire_v1_chunk_proto_rawDesc = "" +
 	"\x06labels\x18\x06 \x03(\v2'.fleetwire.v1.StoredReading.LabelsEntryR\x06labels\x1a9\n" +
 	"\vLabelsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01BMZKgithub.com/Ai-assistant-KIRA/fleetwire/internal/gen/fleetwirev1;fleetwirev1b\x06proto3"
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01BHZFgithub.com/redaalaarabi/fleetwire/internal/gen/fleetwirev1;fleetwirev1b\x06proto3"
 
 var (
 	file_fleetwire_v1_chunk_proto_rawDescOnce sync.Once

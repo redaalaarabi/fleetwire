@@ -22,13 +22,13 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent/collect"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent/config"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent/uplink"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/backoff"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/identity"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/mqttconn"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/wal"
+	"github.com/redaalaarabi/fleetwire/internal/agent/collect"
+	"github.com/redaalaarabi/fleetwire/internal/agent/config"
+	"github.com/redaalaarabi/fleetwire/internal/agent/uplink"
+	"github.com/redaalaarabi/fleetwire/internal/backoff"
+	"github.com/redaalaarabi/fleetwire/internal/identity"
+	"github.com/redaalaarabi/fleetwire/internal/mqttconn"
+	"github.com/redaalaarabi/fleetwire/internal/wal"
 )
 
 // droppedDiskBudget is the reason label of readings the WAL dropped to stay

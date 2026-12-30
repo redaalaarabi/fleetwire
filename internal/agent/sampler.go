@@ -6,9 +6,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent/collect"
-	fleetwirev1 "github.com/Ai-assistant-KIRA/fleetwire/internal/gen/fleetwirev1"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/uplinkpb"
+	"github.com/redaalaarabi/fleetwire/internal/agent/collect"
+	fleetwirev1 "github.com/redaalaarabi/fleetwire/internal/gen/fleetwirev1"
+	"github.com/redaalaarabi/fleetwire/internal/uplinkpb"
 )
 
 // Sampler runs every collector once per interval, each in its own

@@ -10,10 +10,10 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent/collect"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent/config"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki/devpki"
+	"github.com/redaalaarabi/fleetwire/internal/agent/collect"
+	"github.com/redaalaarabi/fleetwire/internal/agent/config"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
+	"github.com/redaalaarabi/fleetwire/internal/pki/devpki"
 )
 
 type oneValue struct{}

@@ -3,8 +3,8 @@ package api_test
 import (
 	"testing"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
+	"github.com/redaalaarabi/fleetwire/internal/pki"
 )
 
 func mustCSR(t *testing.T, d apitest.Device) []byte {

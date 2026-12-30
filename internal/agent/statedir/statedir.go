@@ -26,7 +26,7 @@ import (
 	"path/filepath"
 	"syscall"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/fsutil"
+	"github.com/redaalaarabi/fleetwire/internal/fsutil"
 )
 
 const (

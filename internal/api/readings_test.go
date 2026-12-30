@@ -7,8 +7,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
+	"github.com/redaalaarabi/fleetwire/internal/api"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
 )
 
 // readAllPages follows next_cursor from query and returns how many pages

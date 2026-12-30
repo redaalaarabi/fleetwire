@@ -37,10 +37,10 @@ import (
 	"go.opentelemetry.io/otel/codes"
 	"go.opentelemetry.io/otel/trace"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/backoff"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/kafkahdr"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/mqttconn"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/uplinkpb"
+	"github.com/redaalaarabi/fleetwire/internal/backoff"
+	"github.com/redaalaarabi/fleetwire/internal/kafkahdr"
+	"github.com/redaalaarabi/fleetwire/internal/mqttconn"
+	"github.com/redaalaarabi/fleetwire/internal/uplinkpb"
 )
 
 // Config is the bridge's settings.
