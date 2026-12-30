@@ -1,6 +1,6 @@
 # API
 
-The API is described in OpenAPI 3.1: [`api/openapi.yaml`](https://github.com/Ai-assistant-KIRA/fleetwire/blob/main/api/openapi.yaml).
+The API is described in OpenAPI 3.1: [`api/openapi.yaml`](https://github.com/redaalaarabi/fleetwire/blob/main/api/openapi.yaml).
 The contract test (`internal/api/contract_test.go`) calls every documented
 operation, success and error paths, and validates each real response
 against the file; an operation the test never calls fails it.

@@ -19,13 +19,13 @@ import (
 	"github.com/google/uuid"
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/chunks"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/coverage"
-	fleetwirev1 "github.com/Ai-assistant-KIRA/fleetwire/internal/gen/fleetwirev1"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/lru"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/tenantkey"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/uplinkpb"
+	"github.com/redaalaarabi/fleetwire/internal/chunks"
+	"github.com/redaalaarabi/fleetwire/internal/coverage"
+	fleetwirev1 "github.com/redaalaarabi/fleetwire/internal/gen/fleetwirev1"
+	"github.com/redaalaarabi/fleetwire/internal/lru"
+	"github.com/redaalaarabi/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/tenantkey"
+	"github.com/redaalaarabi/fleetwire/internal/uplinkpb"
 )
 
 // Result of processing one batch.

@@ -16,8 +16,8 @@ import (
 	"github.com/twmb/franz-go/pkg/kgo"
 	"go.opentelemetry.io/otel"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/keyring"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/kafkahdr"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/keyring"
+	"github.com/redaalaarabi/fleetwire/internal/kafkahdr"
 )
 
 // fakeProc answers Process with fn, called with the 1-based call number.

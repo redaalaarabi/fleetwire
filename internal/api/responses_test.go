@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
 )
 
 func TestResponsesAreNotSniffedOrStored(t *testing.T) {

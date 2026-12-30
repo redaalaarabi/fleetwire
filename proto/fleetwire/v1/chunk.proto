@@ -2,7 +2,7 @@ syntax = "proto3";
 
 package fleetwire.v1;
 
-option go_package = "github.com/Ai-assistant-KIRA/fleetwire/internal/gen/fleetwirev1;fleetwirev1";
+option go_package = "github.com/redaalaarabi/fleetwire/internal/gen/fleetwirev1;fleetwirev1";
 
 // ChunkPayload is the plaintext of one encrypted chunk row in PostgreSQL.
 // It never leaves the backend unencrypted except through the API and exports.

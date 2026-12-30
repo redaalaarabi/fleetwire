@@ -9,7 +9,7 @@ import (
 	"github.com/twmb/franz-go/pkg/kgo"
 	"github.com/twmb/franz-go/pkg/sasl/scram"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki"
+	"github.com/redaalaarabi/fleetwire/internal/pki"
 )
 
 // Kafka is the Kafka connection of the bridge and ingest. The Compose stack

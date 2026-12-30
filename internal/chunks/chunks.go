@@ -13,9 +13,9 @@ import (
 	"github.com/google/uuid"
 	"google.golang.org/protobuf/proto"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/envelope"
-	fleetwirev1 "github.com/Ai-assistant-KIRA/fleetwire/internal/gen/fleetwirev1"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/envelope"
+	fleetwirev1 "github.com/redaalaarabi/fleetwire/internal/gen/fleetwirev1"
+	"github.com/redaalaarabi/fleetwire/internal/store"
 )
 
 // ErrMismatch means a chunk decrypted but its content does not match its row.

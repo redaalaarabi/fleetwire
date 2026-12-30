@@ -12,7 +12,7 @@ import (
 	"github.com/eclipse/paho.golang/packets"
 	"github.com/eclipse/paho.golang/paho"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/backoff"
+	"github.com/redaalaarabi/fleetwire/internal/backoff"
 )
 
 // MQTT carries keep alive and session expiry in whole seconds, and 0 turns

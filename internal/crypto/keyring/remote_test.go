@@ -14,10 +14,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/envelope"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/keyring"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki/devpki"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/envelope"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/keyring"
+	"github.com/redaalaarabi/fleetwire/internal/pki"
+	"github.com/redaalaarabi/fleetwire/internal/pki/devpki"
 )
 
 type remoteEnv struct {

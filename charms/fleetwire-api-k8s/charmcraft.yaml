@@ -15,8 +15,8 @@ description: |
   secret; set its ID in the pki-secret option. The local keyring keeps the
   tenant KEKs on this unit's storage, so the application runs one unit.
 links:
-  source: https://github.com/Ai-assistant-KIRA/fleetwire
-  documentation: https://github.com/Ai-assistant-KIRA/fleetwire/blob/main/docs/how-to/deploy-with-juju.md
+  source: https://github.com/redaalaarabi/fleetwire
+  documentation: https://github.com/redaalaarabi/fleetwire/blob/main/docs/how-to/deploy-with-juju.md
 
 base: ubuntu@24.04
 platforms:

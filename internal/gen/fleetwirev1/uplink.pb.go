@@ -404,7 +404,7 @@ const file_fleetwire_v1_uplink_proto_rawDesc = "" +
 	"\x16GAP_REASON_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16GAP_REASON_DISK_BUDGET\x10\x01\x12\x19\n" +
 	"\x15GAP_REASON_CORRUPTION\x10\x02\x12\x13\n" +
-	"\x0fGAP_REASON_LOST\x10\x03BMZKgithub.com/Ai-assistant-KIRA/fleetwire/internal/gen/fleetwirev1;fleetwirev1b\x06proto3"
+	"\x0fGAP_REASON_LOST\x10\x03BHZFgithub.com/redaalaarabi/fleetwire/internal/gen/fleetwirev1;fleetwirev1b\x06proto3"
 
 var (
 	file_fleetwire_v1_uplink_proto_rawDescOnce sync.Once

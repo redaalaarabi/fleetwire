@@ -15,9 +15,9 @@ import (
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/keyring"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store/storetest"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/keyring"
+	"github.com/redaalaarabi/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/store/storetest"
 )
 
 // probe is a keyring that counts calls, can hold Unwrap until released,

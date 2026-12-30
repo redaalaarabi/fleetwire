@@ -9,7 +9,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
 )
 
 // asOwner runs one statement as the schema owner, which RLS does not limit.

@@ -20,13 +20,13 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/chunks"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/keyring"
-	fleetwirev1 "github.com/Ai-assistant-KIRA/fleetwire/internal/gen/fleetwirev1"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/api"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
+	"github.com/redaalaarabi/fleetwire/internal/chunks"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/keyring"
+	fleetwirev1 "github.com/redaalaarabi/fleetwire/internal/gen/fleetwirev1"
+	"github.com/redaalaarabi/fleetwire/internal/pki"
+	"github.com/redaalaarabi/fleetwire/internal/store"
 )
 
 // storeReadings writes n readings for seqs lo.. as one chunk, the way

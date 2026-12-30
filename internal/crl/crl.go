@@ -17,8 +17,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/pki"
+	"github.com/redaalaarabi/fleetwire/internal/store"
 )
 
 // Validity is the CRL's nextUpdate distance. OpenSSL rejects every client

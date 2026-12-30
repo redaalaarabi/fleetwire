@@ -5,7 +5,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus/collectors"
 	"github.com/prometheus/procfs"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/telemetry"
+	"github.com/redaalaarabi/fleetwire/internal/telemetry"
 )
 
 // newRegistry returns the agent's metrics registry. In the snap, the

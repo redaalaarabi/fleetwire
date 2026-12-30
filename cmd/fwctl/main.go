@@ -35,7 +35,7 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo"
+	"github.com/redaalaarabi/fleetwire/internal/buildinfo"
 )
 
 const usage = `fwctl: command-line client for the fleetwire API

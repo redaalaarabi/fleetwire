@@ -8,9 +8,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki"
+	"github.com/redaalaarabi/fleetwire/internal/api"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
+	"github.com/redaalaarabi/fleetwire/internal/pki"
 )
 
 // counter reads one series of a counter from the harness registry.

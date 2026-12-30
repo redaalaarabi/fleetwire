@@ -21,9 +21,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/tokens"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/uplinkpb"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/wal"
+	"github.com/redaalaarabi/fleetwire/internal/tokens"
+	"github.com/redaalaarabi/fleetwire/internal/uplinkpb"
+	"github.com/redaalaarabi/fleetwire/internal/wal"
 )
 
 // Config is every agent setting.

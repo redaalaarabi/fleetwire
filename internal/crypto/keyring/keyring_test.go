@@ -9,7 +9,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/crypto/envelope"
+	"github.com/redaalaarabi/fleetwire/internal/crypto/envelope"
 )
 
 func newLocal(t *testing.T) (*Local, []byte) {

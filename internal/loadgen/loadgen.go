@@ -29,10 +29,10 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent/collect"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent/config"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/wal"
+	"github.com/redaalaarabi/fleetwire/internal/agent"
+	"github.com/redaalaarabi/fleetwire/internal/agent/collect"
+	"github.com/redaalaarabi/fleetwire/internal/agent/config"
+	"github.com/redaalaarabi/fleetwire/internal/wal"
 )
 
 // Options for a run.

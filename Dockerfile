@@ -13,7 +13,7 @@ ARG COMMIT=unknown
 RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build \
     test -n "${BINARY}" && \
     CGO_ENABLED=0 go build -trimpath -buildvcs=false \
-      -ldflags "-s -w -X github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo.Version=${VERSION} -X github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo.Commit=${COMMIT}" \
+      -ldflags "-s -w -X github.com/redaalaarabi/fleetwire/internal/buildinfo.Version=${VERSION} -X github.com/redaalaarabi/fleetwire/internal/buildinfo.Commit=${COMMIT}" \
       -o /out/service ./cmd/${BINARY}
 
 # Static binary on distroless: no shell, no package manager, non-root.

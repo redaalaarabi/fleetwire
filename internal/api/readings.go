@@ -8,8 +8,8 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/chunks"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/chunks"
+	"github.com/redaalaarabi/fleetwire/internal/store"
 )
 
 var metricRE = regexp.MustCompile(`^[a-z0-9_.]{1,64}$`)

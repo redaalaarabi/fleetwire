@@ -31,7 +31,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/fsutil"
+	"github.com/redaalaarabi/fleetwire/internal/fsutil"
 )
 
 // FileSuffix turns a secret's variable name into the name of the variable

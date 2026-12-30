@@ -15,7 +15,7 @@ import (
 	"github.com/prometheus/client_golang/prometheus/testutil"
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/kafkahdr"
+	"github.com/redaalaarabi/fleetwire/internal/kafkahdr"
 )
 
 // fakeKafka records produce calls; the test answers them with complete.

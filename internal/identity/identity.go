@@ -32,8 +32,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/fsutil"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki"
+	"github.com/redaalaarabi/fleetwire/internal/fsutil"
+	"github.com/redaalaarabi/fleetwire/internal/pki"
 )
 
 const (

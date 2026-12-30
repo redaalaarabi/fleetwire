@@ -13,7 +13,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki/devpki"
+	"github.com/redaalaarabi/fleetwire/internal/pki/devpki"
 )
 
 func main() {

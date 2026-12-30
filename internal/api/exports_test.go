@@ -10,9 +10,9 @@ import (
 
 	"github.com/google/uuid"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/store"
+	"github.com/redaalaarabi/fleetwire/internal/api"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
+	"github.com/redaalaarabi/fleetwire/internal/store"
 )
 
 // readyExport creates an export of a device with a few readings and runs

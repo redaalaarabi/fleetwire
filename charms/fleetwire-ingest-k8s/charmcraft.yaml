@@ -15,8 +15,8 @@ description: |
   The service certificate (CN fleetwire-ingest) arrives in a Juju user
   secret; set its ID in the pki-secret option.
 links:
-  source: https://github.com/Ai-assistant-KIRA/fleetwire
-  documentation: https://github.com/Ai-assistant-KIRA/fleetwire/blob/main/docs/how-to/deploy-with-juju.md
+  source: https://github.com/redaalaarabi/fleetwire
+  documentation: https://github.com/redaalaarabi/fleetwire/blob/main/docs/how-to/deploy-with-juju.md
 
 base: ubuntu@24.04
 platforms:

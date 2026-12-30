@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/checker"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/loadgen"
+	"github.com/redaalaarabi/fleetwire/internal/checker"
+	"github.com/redaalaarabi/fleetwire/internal/loadgen"
 )
 
 // checkerRow runs a checker.Report through its JSON form, as the runner

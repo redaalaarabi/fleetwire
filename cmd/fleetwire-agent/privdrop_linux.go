@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/sys/unix"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/agent/statedir"
+	"github.com/redaalaarabi/fleetwire/internal/agent/statedir"
 )
 
 // dropPrivileges runs as root at the end of the snap's command chain: it

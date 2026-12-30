@@ -2,7 +2,7 @@
 //
 // The release pipeline sets the variables with
 //
-//	-ldflags "-X github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo.Version=v0.1.0 ..."
+//	-ldflags "-X github.com/redaalaarabi/fleetwire/internal/buildinfo.Version=v0.1.0 ..."
 //
 // When a binary is built without ldflags (go run, go test), the VCS data that
 // the Go toolchain embeds is used instead, so a dev build still reports the

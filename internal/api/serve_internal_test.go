@@ -14,8 +14,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki/devpki"
+	"github.com/redaalaarabi/fleetwire/internal/pki"
+	"github.com/redaalaarabi/fleetwire/internal/pki/devpki"
 )
 
 // testTLS returns a server TLS config with the dev PKI's API certificate

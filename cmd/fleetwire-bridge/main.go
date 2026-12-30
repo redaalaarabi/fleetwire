@@ -13,12 +13,12 @@ import (
 	"os"
 	"strings"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/bridge"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/config"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/ingest"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/svc"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/telemetry"
+	"github.com/redaalaarabi/fleetwire/internal/bridge"
+	"github.com/redaalaarabi/fleetwire/internal/buildinfo"
+	"github.com/redaalaarabi/fleetwire/internal/config"
+	"github.com/redaalaarabi/fleetwire/internal/ingest"
+	"github.com/redaalaarabi/fleetwire/internal/svc"
+	"github.com/redaalaarabi/fleetwire/internal/telemetry"
 )
 
 type bridgeConfig struct {

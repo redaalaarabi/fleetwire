@@ -23,10 +23,10 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/loadgen"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/telemetry"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/wal"
+	"github.com/redaalaarabi/fleetwire/internal/buildinfo"
+	"github.com/redaalaarabi/fleetwire/internal/loadgen"
+	"github.com/redaalaarabi/fleetwire/internal/telemetry"
+	"github.com/redaalaarabi/fleetwire/internal/wal"
 )
 
 func main() {

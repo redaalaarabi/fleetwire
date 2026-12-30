@@ -14,7 +14,7 @@ description: |
 grade: stable
 confinement: strict
 license: Apache-2.0
-website: https://github.com/Ai-assistant-KIRA/fleetwire
+website: https://github.com/redaalaarabi/fleetwire
 
 platforms:
   amd64:
@@ -91,7 +91,7 @@ parts:
     override-build: |
       VERSION="$(craftctl get version)"
       . "${CRAFT_PART_SRC}/.snap-buildinfo"
-      PKG=github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo
+      PKG=github.com/redaalaarabi/fleetwire/internal/buildinfo
       CGO_ENABLED=0 go build -trimpath -buildvcs=false \
         -ldflags "-s -w -X ${PKG}.Version=${VERSION} -X ${PKG}.Commit=${COMMIT} -X ${PKG}.Date=${DATE}" \
         -o "${CRAFT_PART_INSTALL}/bin/fleetwire-agent" ./cmd/fleetwire-agent

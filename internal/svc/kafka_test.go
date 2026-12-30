@@ -7,8 +7,8 @@ import (
 
 	"github.com/twmb/franz-go/pkg/kgo"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki/devpki"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/svc"
+	"github.com/redaalaarabi/fleetwire/internal/pki/devpki"
+	"github.com/redaalaarabi/fleetwire/internal/svc"
 )
 
 func TestKafkaOpts(t *testing.T) {

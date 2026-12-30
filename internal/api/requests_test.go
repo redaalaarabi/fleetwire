@@ -9,8 +9,8 @@ import (
 	"net/url"
 	"testing"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/api/apitest"
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/pki"
+	"github.com/redaalaarabi/fleetwire/internal/api/apitest"
+	"github.com/redaalaarabi/fleetwire/internal/pki"
 )
 
 // postChunkedEmpty sends a POST whose empty body is chunked, so the server

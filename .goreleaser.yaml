@@ -17,9 +17,9 @@ builds:
     flags: [-trimpath]
     ldflags:
       - -s -w
-      - -X github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo.Version={{ .Version }}
-      - -X github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo.Commit={{ .FullCommit }}
-      - -X github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo.Date={{ .Date }}
+      - -X github.com/redaalaarabi/fleetwire/internal/buildinfo.Version={{ .Version }}
+      - -X github.com/redaalaarabi/fleetwire/internal/buildinfo.Commit={{ .FullCommit }}
+      - -X github.com/redaalaarabi/fleetwire/internal/buildinfo.Date={{ .Date }}
   - {<<: *build, id: api, main: ./cmd/fleetwire-api, binary: fleetwire-api}
   - {<<: *build, id: bridge, main: ./cmd/fleetwire-bridge, binary: fleetwire-bridge}
   - {<<: *build, id: ingest, main: ./cmd/fleetwire-ingest, binary: fleetwire-ingest}
@@ -98,7 +98,7 @@ docker_signs:
 
 release:
   github:
-    owner: Ai-assistant-KIRA
+    owner: redaalaarabi
     name: fleetwire
   prerelease: auto
   extra_files: *snap_files

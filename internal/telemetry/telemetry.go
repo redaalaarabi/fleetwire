@@ -24,7 +24,7 @@ import (
 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
 	semconv "go.opentelemetry.io/otel/semconv/v1.43.0"
 
-	"github.com/Ai-assistant-KIRA/fleetwire/internal/buildinfo"
+	"github.com/redaalaarabi/fleetwire/internal/buildinfo"
 )
 
 // NewLogger returns a JSON logger with service and version on every line.
