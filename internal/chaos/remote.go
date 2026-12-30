@@ -151,7 +151,7 @@ func (r *run) startRemoteLoadgen(ctx context.Context, args []string) error {
 	dir := r.remoteDir()
 	args = append(args, "-state-dir", path.Join(dir, "devices"))
 	script := remoteStartScript(r.o.RemoteDir, dir, path.Join(r.o.RemoteBin, "fleetwire-loadgen"), args)
-	// Not cancelled with ctx: cutting the connection half way could leave a
+	// Not canceled with ctx: cutting the connection half way could leave a
 	// process running that the runner does not know about. ssh's own
 	// timeouts bound the call.
 	sctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), time.Minute)
