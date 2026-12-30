@@ -150,14 +150,19 @@ address after the run: `make down`, or `make up` to bind to 127.0.0.1 again.
 
 ## Resources in the results
 
-Each results file has a "Resources" table: for every scenario and every
-process (API, bridge, ingest, load generator) the mean and peak CPU in
-cores, the peak resident memory, and the peak backlog (Kafka records behind
-and devices with unpublished acks for ingest, unconfirmed messages for the
-bridge). They are read from Prometheus over the time from the moment every
-device ran until just before the load generator stopped. `n/a` means
-Prometheus had no data. The JSON file has the same figures under
-`rows[].resources`.
+Each results file has a "Resources" table with, for every scenario, the mean
+and peak CPU in cores, the peak memory and the peak backlog, over the time
+from the moment every device ran until just before the load generator
+stopped. The JSON file has the same figures under `rows[].resources`.
+
+- The API, bridge, ingest, load generator and Prometheus are read from
+  Prometheus. Backlog is Kafka records behind and devices with unpublished
+  acks for ingest, unconfirmed messages for the bridge. `n/a` means
+  Prometheus had no data.
+- PostgreSQL, Kafka, Mosquitto, Toxiproxy, Docker and anything else on the
+  stack host are read from `/proc` there ("stack host ..." rows), one row
+  per container or process name, with one row for the whole host. The load
+  generator host has only the load generator's own row.
 
 ## Profiling the bridge and ingest
 

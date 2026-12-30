@@ -358,6 +358,10 @@ func (r *run) scenario(ctx context.Context, sc *scenario) (row Row, err error) {
 	}
 	row.Devices = r.running
 	r.loadStart = time.Now()
+	// The containers keep their IDs through the faults: killed services are
+	// started again, not replaced.
+	host := startHostSampler(hostProc(), r.containerServices(ctx), hostSampleEvery)
+	defer host.stop()
 	sleep(ctx, r.o.Steady)
 	r.o.Log.Info("injecting fault", "scenario", sc.name, "hold", sc.hold)
 	if err := sc.inject(ctx, r); err != nil {
@@ -381,7 +385,7 @@ func (r *run) scenario(ctx context.Context, sc *scenario) (row Row, err error) {
 	}
 	// Before the load generator stops: afterwards Prometheus no longer
 	// scrapes it, and its figures belong in the table.
-	row.Resources = r.resources(ctx)
+	row.Resources = append(r.resources(ctx), host.stop()...)
 	if err := r.stopLoadgen(ctx); err != nil {
 		// The load generator exits with an error after writing
 		// results.jsonl when devices did not start; the devices that ran
@@ -717,6 +721,7 @@ func (r *run) toxiOnce(ctx context.Context, method, path, body string) error {
 }
 
 type psEntry struct {
+	ID      string `json:"ID"`
 	Service string `json:"Service"`
 	State   string `json:"State"`
 	Health  string `json:"Health"`

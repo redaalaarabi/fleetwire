@@ -16,12 +16,13 @@ import (
 	"time"
 )
 
-// Resource is what one process used over a scenario, from Prometheus. A
+// Resource is what one process used over a scenario, from Prometheus, or
+// from /proc on the stack host for the processes it does not scrape. A
 // figure that could not be read is null in the JSON and "n/a" in the table,
 // so a missing scrape cannot pass for an idle process.
 type Resource struct {
 	// Process is the Prometheus job and instance, for example
-	// "fleetwire-ingest ingest-1:9090".
+	// "fleetwire-ingest ingest-1:9090", or "stack host postgres".
 	Process string `json:"process"`
 	// CPUAvg and CPUPeak are CPU cores in use: the mean over the scenario's
 	// load, and the highest 30 s mean within it.
