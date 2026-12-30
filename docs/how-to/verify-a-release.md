@@ -17,8 +17,8 @@ the account was renamed to `redaalaarabi`. Later releases are signed as
 under `redaalaarabi`.
 
 ```console
-$ VERSION=v0.2.0
-$ OWNER=Ai-assistant-KIRA   # redaalaarabi for releases after v0.2.0
+$ VERSION=v0.2.1
+$ OWNER=redaalaarabi   # Ai-assistant-KIRA for releases up to v0.2.0
 $ IDENTITY=https://github.com/$OWNER/fleetwire/.github/workflows/release.yml@refs/tags/$VERSION
 ```
 
