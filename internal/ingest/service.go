@@ -198,8 +198,10 @@ func (s *Service) Run(ctx context.Context) error {
 // startup step failing before Run must not leave it holding partitions.
 func (s *Service) Close() {
 	s.closed.Do(func() {
+		// Run leaves the loop without releasing the rebalance its last poll
+		// blocks, and a plain Close would wait for that forever.
 		if s.kafka != nil {
-			s.kafka.Close()
+			s.kafka.CloseAllowingRebalance()
 		}
 	})
 }
