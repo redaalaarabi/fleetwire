@@ -7,3 +7,10 @@ lint:
 breaking:
   use:
     - FILE
+  # The Go module moved from Ai-assistant-KIRA to redaalaarabi, which
+  # changes go_package. That does not touch the wire format. Remove this
+  # exemption once the rename is on main, where the check compares against.
+  ignore_only:
+    FILE_SAME_GO_PACKAGE:
+      - proto/fleetwire/v1/chunk.proto
+      - proto/fleetwire/v1/uplink.proto
