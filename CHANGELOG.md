@@ -16,6 +16,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `Ai-assistant-KIRA/fleetwire`, so
   [verify them](docs/how-to/verify-a-release.md) with that identity.
 
+### Fixed
+
+- `fleetwire-ingest` did not exit on SIGTERM: leaving the consumer group
+  waited for a rebalance that its own last poll blocked, so it was killed
+  after the stop timeout without sending its last acks.
+
 ### Added
 
 - `fleetwire-chaos run -loadgen-host` and `scripts/two-host.sh` run the
