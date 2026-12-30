@@ -387,13 +387,45 @@ func parseUnixTime(s string) (time.Time, error) {
 	return time.Unix(a, b), nil
 }
 
+// remoteDefaults fills the paths not given from the ssh user's home
+// directory and user ID there: paths an ordinary user can write. A shared
+// name in /var/tmp would belong to whoever ran first.
+func remoteDefaults(o Options, home, uid string) Options {
+	if o.RemoteBin == "" {
+		o.RemoteBin = path.Join(home, ".fleetwire", "bin")
+	}
+	if o.RemoteCA == "" {
+		o.RemoteCA = path.Join(home, ".fleetwire", "ca-bundle.pem")
+	}
+	if o.RemoteDir == "" {
+		o.RemoteDir = "/var/tmp/fleetwire-chaos-" + uid
+	}
+	return o
+}
+
+// resolveRemotePaths asks the load generator host for what remoteDefaults
+// needs.
+func (r *run) resolveRemotePaths(ctx context.Context) (Options, error) {
+	out, err := r.ssh(ctx, "", `printf '%s\n%s\n' "$HOME" "$(id -u)"`)
+	if err != nil {
+		return r.o, err
+	}
+	home, uid, ok := strings.Cut(strings.TrimSpace(string(out)), "\n")
+	if !ok || !path.IsAbs(home) {
+		return r.o, fmt.Errorf("home directory and user ID on %s: got %q", r.o.LoadgenHost, out)
+	}
+	return remoteDefaults(r.o, home, uid), nil
+}
+
 // validateRemote checks the options a remote run needs.
 func validateRemote(o Options) error {
 	if o.LoadgenHost == "" {
 		return nil
 	}
-	if !path.IsAbs(o.RemoteDir) || !path.IsAbs(o.RemoteBin) || !path.IsAbs(o.RemoteCA) {
-		return errors.New("-remote-dir, -remote-bin and -remote-ca must be absolute paths on the load generator host")
+	for _, p := range []string{o.RemoteDir, o.RemoteBin, o.RemoteCA} {
+		if p != "" && !path.IsAbs(p) {
+			return errors.New("-remote-dir, -remote-bin and -remote-ca must be absolute paths on the load generator host")
+		}
 	}
 	if strings.HasPrefix(o.LoadgenHost, "-") {
 		return fmt.Errorf("-loadgen-host %q looks like an ssh option", o.LoadgenHost)
