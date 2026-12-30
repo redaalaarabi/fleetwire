@@ -183,3 +183,17 @@ func TestClockOffset(t *testing.T) {
 		t.Error("accepted a date without nanoseconds")
 	}
 }
+
+func TestRemoteDefaults(t *testing.T) {
+	got := remoteDefaults(Options{}, "/home/ubuntu", "1000")
+	if got.RemoteBin != "/home/ubuntu/.fleetwire/bin" || got.RemoteCA != "/home/ubuntu/.fleetwire/ca-bundle.pem" || got.RemoteDir != "/var/tmp/fleetwire-chaos-1000" {
+		t.Errorf("defaults: %+v", got)
+	}
+	given := Options{RemoteBin: "/a", RemoteCA: "/b", RemoteDir: "/c"}
+	if got := remoteDefaults(given, "/home/ubuntu", "1000"); got.RemoteBin != "/a" || got.RemoteCA != "/b" || got.RemoteDir != "/c" {
+		t.Errorf("given paths replaced: %+v", got)
+	}
+	if err := validateRemote(Options{LoadgenHost: "h", LoadgenListen: "10.0.0.2:9466"}); err != nil {
+		t.Errorf("paths left to the defaults: %v", err)
+	}
+}

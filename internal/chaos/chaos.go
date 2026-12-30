@@ -250,6 +250,10 @@ func Run(ctx context.Context, o Options) ([]Row, error) {
 	}
 	stamp := time.Now().UTC().Format("2006-01-02T150405Z")
 	if o.LoadgenHost != "" {
+		if o, err = base.resolveRemotePaths(ctx); err != nil {
+			return nil, err
+		}
+		base.o = o
 		if err := base.checkRemoteBinary(ctx); err != nil {
 			return nil, err
 		}
