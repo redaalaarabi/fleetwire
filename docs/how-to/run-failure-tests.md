@@ -146,7 +146,8 @@ address after the run: `make down`, or `make up` to bind to 127.0.0.1 again.
   names it. Delete it when done.
 - If the runner is killed outright (`kill -9`), the load generator keeps
   running. The next run refuses to start while it answers on port 9466:
-  stop it on that host with `pkill fleetwire-loadgen`.
+  stop it on that host with `pkill -f 'fleetwire-loadgen run'`. Without `-f`,
+  `pkill` matches nothing: Linux cuts the process name to 15 characters.
 
 ## Resources in the results
 
