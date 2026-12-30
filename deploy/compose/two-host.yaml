@@ -1,0 +1,25 @@
+# Overlay for a run with the load generator on a second host:
+#
+#   docker compose -f compose.yaml -f two-host.yaml ...
+#
+# scripts/two-host.sh sets the two variables and starts everything. Without
+# the overlay every published port binds to 127.0.0.1 and the stack serves
+# only its own host.
+#
+# Compose appends the lists below to those in compose.yaml, so the loopback
+# ports stay as they are. Only what the devices need is published on
+# FW_BIND_ADDR: the broker (through Toxiproxy, which the chaos runner still
+# drives on 127.0.0.1:8474) and the two API listeners. Postgres, Kafka, the
+# admin listeners and Toxiproxy's own API stay on loopback.
+services:
+  toxiproxy:
+    ports: ["${FW_BIND_ADDR:?set FW_BIND_ADDR to the address the load generator host reaches}:18883:18883"]
+  api:
+    ports:
+      - "${FW_BIND_ADDR:?set FW_BIND_ADDR}:8443:8443"
+      - "${FW_BIND_ADDR:?set FW_BIND_ADDR}:8444:8444"
+  prometheus:
+    # A copy of deploy/prometheus/prometheus.yml whose load generator target
+    # is the second host, which scripts/two-host.sh writes.
+    volumes:
+      - ${FW_PROMETHEUS_CONFIG:?set FW_PROMETHEUS_CONFIG}:/etc/prometheus/prometheus.yml:ro

@@ -72,6 +72,7 @@ A secret setting can also be read from a file: set the variable named with `_FIL
 | `FLEETWIRE_ADMIN_LISTEN` | `-admin-listen` | `127.0.0.1:9090` |  | Health and metrics listener (plain HTTP; keep it private). |
 | `FLEETWIRE_OTLP_ENDPOINT` | `-otlp-endpoint` | `-` |  | OTLP/HTTP endpoint for traces. Empty disables tracing. |
 | `FLEETWIRE_TRACE_SAMPLE_RATIO` | `-trace-sample-ratio` | `0.1` |  | Fraction of new traces sampled. |
+| `FLEETWIRE_PPROF` | `-pprof` | `-` |  | Serve Go runtime profiles at /debug/pprof/ on the admin listener, for finding where CPU and memory go. Off by default: a profile can be requested by anyone who can reach that listener, and a CPU profile slows the service while it runs. |
 | `FLEETWIRE_KAFKA_BROKERS` | `-kafka-brokers` | `-` | yes | Comma-separated Kafka bootstrap brokers. |
 | `FLEETWIRE_KAFKA_SASL_MECHANISM` | `-kafka-sasl-mechanism` | `-` |  | SCRAM-SHA-512 (what Charmed Kafka uses), SCRAM-SHA-256, or empty for no authentication. |
 | `FLEETWIRE_KAFKA_USERNAME` | `-kafka-username` | `-` |  | SASL user name. |
@@ -93,6 +94,7 @@ A secret setting can also be read from a file: set the variable named with `_FIL
 | `FLEETWIRE_ADMIN_LISTEN` | `-admin-listen` | `127.0.0.1:9090` |  | Health and metrics listener (plain HTTP; keep it private). |
 | `FLEETWIRE_OTLP_ENDPOINT` | `-otlp-endpoint` | `-` |  | OTLP/HTTP endpoint for traces. Empty disables tracing. |
 | `FLEETWIRE_TRACE_SAMPLE_RATIO` | `-trace-sample-ratio` | `0.1` |  | Fraction of new traces sampled. |
+| `FLEETWIRE_PPROF` | `-pprof` | `-` |  | Serve Go runtime profiles at /debug/pprof/ on the admin listener, for finding where CPU and memory go. Off by default: a profile can be requested by anyone who can reach that listener, and a CPU profile slows the service while it runs. |
 | `FLEETWIRE_KAFKA_BROKERS` | `-kafka-brokers` | `-` | yes | Comma-separated Kafka bootstrap brokers. |
 | `FLEETWIRE_KAFKA_SASL_MECHANISM` | `-kafka-sasl-mechanism` | `-` |  | SCRAM-SHA-512 (what Charmed Kafka uses), SCRAM-SHA-256, or empty for no authentication. |
 | `FLEETWIRE_KAFKA_USERNAME` | `-kafka-username` | `-` |  | SASL user name. |

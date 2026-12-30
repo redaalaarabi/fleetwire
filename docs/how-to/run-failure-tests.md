@@ -106,6 +106,67 @@ the host matter:
   10,000 devices need about 250 MB there; each scenario's state is deleted
   after its check.
 
+## Large runs with the load generator on a second host
+
+`scripts/two-host.sh` runs the suite with the stack on this host and the
+load generator on another one, which removes the cost of simulating the
+devices from the machine under test:
+
+```console
+$ STACK_ADDR=10.0.0.1 LOADGEN_SSH=ubuntu@10.0.0.2 DEVICES=10000 scripts/two-host.sh
+```
+
+Run it on the stack host. It builds the binaries, creates the dev PKI with
+`STACK_ADDR` among the server certificate names, starts the stack with the
+broker and the API listeners published on `STACK_ADDR`
+(`deploy/compose/two-host.yaml`), points Prometheus at the load generator
+host, copies `fleetwire-loadgen` and the CA bundle over, and runs
+`fleetwire-chaos run -loadgen-host ...`. The script's header lists the other
+settings (`SCENARIOS`, `REMOTE_DIR`, `LOADGEN_ADDR`); further arguments go to
+`fleetwire-chaos run`.
+
+- Both hosts need key-based `ssh` from the stack host to the load generator
+  host, the same CPU architecture, and a network where the load generator
+  host reaches ports 18883, 8443 and 8444 of the stack host and the stack
+  host reaches port 9466 of the load generator host. The load generator's
+  `/metrics` and `/status` are plain HTTP: keep that network private.
+- `dev-ca` never replaces an existing set. If `deploy/compose/secrets` was
+  made without `STACK_ADDR`, the script stops and says so; replacing the set
+  also replaces the keyring root key, so start from a fresh stack.
+- The runner starts the load generator over `ssh` and passes the tenant
+  token on its standard input, never on a command line. It copies
+  `results.jsonl` and the load generator's log back for the checker, and
+  deletes the devices' state on the load generator host after each check.
+  The table names both machines and where the devices' state was.
+
+## Resources in the results
+
+Each results file has a "Resources" table: for every scenario and every
+process (API, bridge, ingest, load generator) the mean and peak CPU in
+cores, the peak resident memory, and the peak backlog (Kafka records behind
+and devices with unpublished acks for ingest, unconfirmed messages for the
+bridge). They are read from Prometheus over the time from the moment every
+device ran until just before the load generator stopped. `n/a` means
+Prometheus had no data. The JSON file has the same figures under
+`rows[].resources`.
+
+## Profiling the bridge and ingest
+
+Set `FLEETWIRE_PPROF=true` (flag `-pprof`) on the bridge or ingest to serve
+Go's runtime profiles on the admin listener under `/debug/pprof/`. It is off
+by default, and it is served only there, never on a device-facing port. The
+command line (`/debug/pprof/cmdline`) is not served, because a password may
+be in it. With the Compose stack:
+
+```console
+$ FLEETWIRE_PPROF=true make up
+$ go tool pprof -seconds 30 http://127.0.0.1:9111/debug/pprof/profile   # ingest-1
+$ go tool pprof http://127.0.0.1:9101/debug/pprof/heap                  # bridge-1
+```
+
+Anyone who can reach the admin listener can request a profile, and a CPU
+profile slows the service while it runs, so profile a test stack only.
+
 ## Checking one device by hand
 
 ```console

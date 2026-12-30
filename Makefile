@@ -101,7 +101,10 @@ snap: ## Build the agent snap (snapcraft with the LXD backend)
 
 # ---- Local stack ----------------------------------------------------------
 
-COMPOSE := docker compose -f deploy/compose/compose.yaml
+# COMPOSE_OVERRIDE adds Compose files, for example the two-host overlay
+# (scripts/two-host.sh).
+COMPOSE_OVERRIDE ?=
+COMPOSE := docker compose -f deploy/compose/compose.yaml $(COMPOSE_OVERRIDE)
 STATE   := deploy/compose/.state
 SECRETS := deploy/compose/secrets
 # Containers run as the user who starts the stack, so they can read the
@@ -109,9 +112,11 @@ SECRETS := deploy/compose/secrets
 export FW_UID := $(shell id -u)
 export FW_GID := $(shell id -g)
 
+comma := ,
+
 .PHONY: dev-ca
-dev-ca: ## Create the development CA and certificates (idempotent, never overwrites)
-	$(GO) run ./scripts/dev-ca -out $(SECRETS) -hosts localhost,127.0.0.1,10.0.2.2,mosquitto,toxiproxy,api
+dev-ca: ## Create the development CA and certificates (idempotent, never overwrites; DEV_CA_HOSTS adds names)
+	$(GO) run ./scripts/dev-ca -out $(SECRETS) -hosts localhost,127.0.0.1,10.0.2.2,mosquitto,toxiproxy,api$(if $(DEV_CA_HOSTS),$(comma)$(DEV_CA_HOSTS))
 
 .PHONY: up
 up: dev-ca ## Build the images and start the development stack

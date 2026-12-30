@@ -28,6 +28,10 @@ plus noise). Nothing else is simulated or mocked.
   where an fsync costs nothing; that also means those runs do not test
   durability against power loss, which the power-off test covers. The
   results tables say where the state was.
+- By default the load generator shares the machine with the stack, and its
+  CPU use is part of what the stack's host has to carry. For large runs it
+  can run on a second host (`fleetwire-chaos run -loadgen-host`, see
+  [Run the failure tests](../how-to/run-failure-tests.md)).
 - Killing the load generator (`agent-kill` scenario) kills every instance at
   once with SIGKILL, which is harsher than one device crashing.
 

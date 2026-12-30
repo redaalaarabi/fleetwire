@@ -54,6 +54,10 @@ func run(args []string) error {
 	fs.StringVar(&o.PrometheusURL, "prometheus", "http://127.0.0.1:9090", "Prometheus URL.")
 	fs.StringVar(&o.ToxiproxyURL, "toxiproxy", "http://127.0.0.1:8474", "Toxiproxy API URL.")
 	fs.StringVar(&o.LoadgenListen, "loadgen-metrics", "172.31.250.1:9466", "Where the load generator serves metrics for Prometheus.")
+	fs.StringVar(&o.LoadgenHost, "loadgen-host", "", "Run the load generator on this host over SSH ([user@]host), not here. -loadgen-metrics must then be that host's own address, and -api, -device-api and -broker must name the stack's host. See docs/how-to/run-on-two-hosts.md.")
+	fs.StringVar(&o.RemoteBin, "remote-bin", "/opt/fleetwire/bin", "With -loadgen-host: directory on that host with fleetwire-loadgen.")
+	fs.StringVar(&o.RemoteCA, "remote-ca", "/opt/fleetwire/ca-bundle.pem", "With -loadgen-host: the CA bundle (deploy/compose/secrets/ca-bundle.pem) on that host.")
+	fs.StringVar(&o.RemoteDir, "remote-dir", "/var/tmp/fleetwire-chaos", "With -loadgen-host: where the devices' state and logs go on that host (put it on tmpfs for large runs).")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}

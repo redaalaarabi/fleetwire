@@ -6,6 +6,20 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The Go module path is now `github.com/redaalaarabi/fleetwire`, and the
+  repository links in the charms, snap and docs follow it. Releases up to
+  0.2.0 keep their published image names and signing identity.
+
+### Added
+
+- `fleetwire-chaos run -loadgen-host` and `scripts/two-host.sh` run the
+  load generator on a second host.
+- The chaos results list CPU, memory and backlog per process and scenario.
+- `FLEETWIRE_PPROF` makes the bridge and ingest serve `/debug/pprof/` on the
+  admin listener. It is off by default.
+
 ## [0.2.0] - 2026-11-23
 
 This release adds database migrations 00005 to 00008. The API charm and
