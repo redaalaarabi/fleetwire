@@ -71,7 +71,7 @@ func run(args []string) error {
 		return err
 	}
 	o.Log = log
-	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
+	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM, syscall.SIGHUP)
 	defer stop()
 	rows, err := chaos.Run(ctx, o)
 	fmt.Print(chaos.Table(rows))

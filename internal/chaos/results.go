@@ -119,7 +119,15 @@ func writeResults(ctx context.Context, o Options, stamp, sha string, rows []Row)
 		loadgenMachine = remoteMachine(ctx, r)
 		state = remoteStateLocation(ctx, r)
 		loadgenHost = fmt.Sprintf("- Load generator host: %s (%s)\n", o.LoadgenHost, loadgenMachine)
-		cmdline += " -loadgen-host " + o.LoadgenHost
+		cmdline += fmt.Sprintf(" -loadgen-host %s -loadgen-metrics %s -remote-dir %s -api %s -device-api %s -broker %s",
+			o.LoadgenHost, o.LoadgenListen, o.RemoteDir, o.APIURL, o.DeviceAPIURL, o.BrokerURL)
+		var offsets []string
+		for _, r := range rows {
+			if r.ClockOffset != "" {
+				offsets = append(offsets, r.Scenario+" "+r.ClockOffset)
+			}
+		}
+		loadgenHost += fmt.Sprintf("- Load generator clock ahead of the stack's by: %s\n", strings.Join(offsets, "; "))
 	}
 	md := fmt.Sprintf("# Failure test results %s\n\n- Commit: %#q\n- Machine: %s\n%s- Command: %#q\n- Load: %d devices, %d reading(s) every %s each, steady %s before and %s after each fault\n- Device state: %s\n\n%s\nRecovery is the time from the end of the fault to the start of the first 30 s in which every device was connected and the p99 end-to-end delay of newly stored readings stayed under 5 s. It is read from Prometheus, which scrapes every 5 s, so it cannot come out below about 5 to 10 s. Devices counts the devices the checker read back; a run with fewer than it asked for fails. Raw logs, results.jsonl and checker reports are in `raw/%s/` (not committed).\n",
 		stamp, sha, machine, loadgenHost, cmdline, o.Devices, o.Readings, o.Interval, o.Steady, o.After, state, Table(rows), stamp)

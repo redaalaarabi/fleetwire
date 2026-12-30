@@ -95,6 +95,9 @@ type Row struct {
 	// Resources is the CPU, memory and backlog of every process, read from
 	// Prometheus over the scenario; empty when it could not be read.
 	Resources []Resource `json:"resources,omitempty"`
+	// ClockOffset is how far the load generator host's clock was ahead of
+	// the stack's before the scenario; empty on one host.
+	ClockOffset string `json:"loadgen_clock_offset,omitempty"`
 }
 
 type scenario struct {
@@ -246,6 +249,11 @@ func Run(ctx context.Context, o Options) ([]Row, error) {
 		return nil, fmt.Errorf("operator token: %w", err)
 	}
 	stamp := time.Now().UTC().Format("2006-01-02T150405Z")
+	if o.LoadgenHost != "" {
+		if err := base.checkRemoteBinary(ctx); err != nil {
+			return nil, err
+		}
+	}
 	// The commit is read once, before the first scenario: a run takes about
 	// an hour, and a checkout in the meantime must not rename the table or
 	// split it in two.
@@ -312,16 +320,34 @@ func (r *run) scenario(ctx context.Context, sc *scenario) (row Row, err error) {
 	if err := r.toxi(ctx, http.MethodPost, "/reset", ""); err != nil {
 		return row, fmt.Errorf("reset toxiproxy: %w", err)
 	}
+	if r.remote() {
+		offset, uncertainty, err := r.measureClock(ctx)
+		if err != nil {
+			return row, err
+		}
+		row.ClockOffset = fmt.Sprintf("%s ± %s", offset.Round(time.Millisecond), uncertainty.Round(time.Millisecond))
+		if err := clocksAgree(offset, uncertainty); err != nil {
+			return row, err
+		}
+	}
 	if err := r.newTenant(ctx, sc.name); err != nil {
 		return row, err
 	}
 	if err := r.startLoadgen(ctx); err != nil {
 		return row, err
 	}
+	// pruned is set once the checker has read the devices' results.
+	pruned := false
 	defer func() {
 		if r.loadgen != nil && !r.loadgen.exited() {
-			_ = r.loadgen.signal(syscall.SIGKILL)
-			<-r.loadgen.done
+			r.killLoadgen()
+		}
+		if r.remote() && !pruned {
+			if err := r.fetchRemote(context.WithoutCancel(ctx)); err != nil {
+				r.o.Log.Warn("fetch load generator files", "err", err)
+			}
+			r.o.Log.Warn("the devices' state, keys included, is kept for inspection; delete it when done",
+				"host", r.o.LoadgenHost, "dir", r.remoteDir())
 		}
 		if r.logFile != nil {
 			_ = r.logFile.Close()
@@ -372,7 +398,33 @@ func (r *run) scenario(ctx context.Context, sc *scenario) (row Row, err error) {
 	if err != nil {
 		return row, err
 	}
-	return row, r.pruneDevices(ctx)
+	// After the clock was good at the start, a step during the scenario
+	// would still make the recovery figure wrong.
+	if r.remote() {
+		offset, uncertainty, err := r.measureClock(ctx)
+		if err == nil {
+			err = clocksAgree(offset, uncertainty)
+		}
+		if err != nil {
+			r.problems = append(r.problems, "after the scenario: "+err.Error())
+		}
+	}
+	err = r.pruneDevices(ctx)
+	pruned = err == nil
+	return row, err
+}
+
+// killLoadgen kills a load generator that is still running at the end of a
+// scenario that failed. It does not wait for one it cannot reach.
+func (r *run) killLoadgen() {
+	err := r.loadgen.signal(syscall.SIGKILL)
+	wait := 30 * time.Second
+	select {
+	case <-r.loadgen.done:
+		return
+	case <-time.After(wait):
+	}
+	r.o.Log.Error("the load generator may still be running; stop it by hand", "where", r.loadgen.desc, "err", err)
 }
 
 // pruneDevices deletes the devices' local logs and keys once the checker
