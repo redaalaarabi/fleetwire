@@ -1,0 +1,1338 @@
+{
+  "command": "fleetwire-chaos run -devices 10000 -interval 10s -readings 1 -wal-sync interval -scenario network-cut,network-degraded,mosquitto-restart,kafka-broker-kill,kafka-outage,postgres-outage,bridge-kill,ingest-kill,agent-kill -loadgen-host ubuntu@172.31.11.53 -loadgen-metrics 172.31.11.53:9466 -remote-dir /mnt/fw-devices/chaos -api https://172.31.1.126:8443 -device-api https://172.31.1.126:8444 -broker tls://172.31.1.126:18883",
+  "commit": "1c066493a205",
+  "loadgen_host": "ubuntu@172.31.11.53",
+  "loadgen_machine": "4 vCPU Intel(R) Xeon(R) Platinum 8488C, 16078324 kB RAM, Ubuntu 24.04.5 LTS",
+  "machine": "4 vCPU Intel(R) Xeon(R) Platinum 8488C, 16078328 kB RAM, Ubuntu 24.04.5 LTS",
+  "rows": [
+    {
+      "scenario": "network-cut",
+      "devices": 10000,
+      "readings": 284032,
+      "stored": 284032,
+      "missing": 0,
+      "duplicates": 0,
+      "gap_seqs": 0,
+      "beyond_last_seq": 0,
+      "unrecorded_gap_seqs": 0,
+      "recovery": "1m18s",
+      "wal_sync": "interval",
+      "pass": true,
+      "started": "2026-12-30T21:07:45.81661815Z",
+      "duration": "5m30s",
+      "resources": [
+        {
+          "process": "fleetwire-api api:9090",
+          "cpu_cores_avg": 0.002666666666666657,
+          "cpu_cores_peak": 0.2340000000000001,
+          "rss_bytes_peak": 66887680
+        },
+        {
+          "process": "fleetwire-bridge bridge-1:9090",
+          "cpu_cores_avg": 0.07660869565217392,
+          "cpu_cores_peak": 0.11279999999999987,
+          "rss_bytes_peak": 83587072,
+          "backlog_peak": {
+            "unconfirmed messages": 28
+          }
+        },
+        {
+          "process": "fleetwire-bridge bridge-2:9090",
+          "cpu_cores_avg": 0.07537777777777778,
+          "cpu_cores_peak": 0.11439999999999997,
+          "rss_bytes_peak": 74190848,
+          "backlog_peak": {
+            "unconfirmed messages": 20
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-1:9090",
+          "cpu_cores_avg": 0.18204444444444445,
+          "cpu_cores_peak": 0.2747999999999999,
+          "rss_bytes_peak": 105172992,
+          "backlog_peak": {
+            "devices with unpublished acks": 307,
+            "kafka records behind": 2036
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-2:9090",
+          "cpu_cores_avg": 0.18280000000000002,
+          "cpu_cores_peak": 0.2748000000000002,
+          "rss_bytes_peak": 102027264,
+          "backlog_peak": {
+            "devices with unpublished acks": 284,
+            "kafka records behind": 2167
+          }
+        },
+        {
+          "process": "fleetwire-loadgen 172.31.11.53:9466",
+          "cpu_cores_avg": 0.38969565217391305,
+          "cpu_cores_peak": 0.6596000000000001,
+          "rss_bytes_peak": 1668386816
+        },
+        {
+          "process": "prometheus localhost:9090",
+          "cpu_cores_avg": 0.005866666666666666,
+          "cpu_cores_peak": 0.007999999999999998,
+          "rss_bytes_peak": 116809728
+        },
+        {
+          "process": "stack host containerd",
+          "cpu_cores_avg": 0.008533297085252642,
+          "cpu_cores_peak": 0.009667212633778573,
+          "rss_bytes_peak": 37679104
+        },
+        {
+          "process": "stack host containerd-shim",
+          "cpu_cores_avg": 0.01395549627484026,
+          "cpu_cores_peak": 0.0299998156531328,
+          "rss_bytes_peak": 59592704
+        },
+        {
+          "process": "stack host dockerd",
+          "cpu_cores_avg": 0.029777651287079536,
+          "cpu_cores_peak": 0.09567910480358317,
+          "rss_bytes_peak": 65085440
+        },
+        {
+          "process": "stack host grafana",
+          "cpu_cores_avg": 0.003199986406969741,
+          "cpu_cores_peak": 0.0046666602220089,
+          "rss_bytes_peak": 97906688
+        },
+        {
+          "process": "stack host jaeger",
+          "cpu_cores_avg": 0.00768885622785785,
+          "cpu_cores_peak": 0.014666271700058778,
+          "rss_bytes_peak": 266027008
+        },
+        {
+          "process": "stack host kafka-1",
+          "cpu_cores_avg": 0.21577686119219572,
+          "cpu_cores_peak": 0.32967131508715464,
+          "rss_bytes_peak": 737316864
+        },
+        {
+          "process": "stack host kafka-2",
+          "cpu_cores_avg": 0.21875462632090367,
+          "cpu_cores_peak": 0.3256653992637768,
+          "rss_bytes_peak": 731693056
+        },
+        {
+          "process": "stack host kafka-3",
+          "cpu_cores_avg": 0.30750980485866164,
+          "cpu_cores_peak": 0.5516654152872275,
+          "rss_bytes_peak": 741879808
+        },
+        {
+          "process": "stack host mosquitto",
+          "cpu_cores_avg": 0.2457322895018847,
+          "cpu_cores_peak": 0.6209961840198489,
+          "rss_bytes_peak": 506630144
+        },
+        {
+          "process": "stack host postgres",
+          "cpu_cores_avg": 0.7321302233612853,
+          "cpu_cores_peak": 1.2552995277823036,
+          "rss_bytes_peak": 703127552
+        },
+        {
+          "process": "stack host toxiproxy",
+          "cpu_cores_avg": 0.1984436014877763,
+          "cpu_cores_peak": 0.39266425377100483,
+          "rss_bytes_peak": 855408640
+        },
+        {
+          "process": "stack host, all processes",
+          "cpu_cores_avg": 2.681588609040643,
+          "cpu_cores_peak": 3.79759212081944,
+          "rss_bytes_peak": 5792272384
+        }
+      ],
+      "loadgen_clock_offset": "0s ± 0s"
+    },
+    {
+      "scenario": "network-degraded",
+      "devices": 10000,
+      "readings": 282084,
+      "stored": 282084,
+      "missing": 0,
+      "duplicates": 0,
+      "gap_seqs": 0,
+      "beyond_last_seq": 0,
+      "unrecorded_gap_seqs": 0,
+      "recovery": "7s",
+      "wal_sync": "interval",
+      "pass": true,
+      "started": "2026-12-30T21:13:15.93250254Z",
+      "duration": "5m16s",
+      "resources": [
+        {
+          "process": "fleetwire-api api:9090",
+          "cpu_cores_avg": 0.0011914893617021324,
+          "cpu_cores_peak": 0.2812000000000001,
+          "rss_bytes_peak": 53219328
+        },
+        {
+          "process": "fleetwire-bridge bridge-1:9090",
+          "cpu_cores_avg": 0.11280851063829789,
+          "cpu_cores_peak": 0.12280000000000002,
+          "rss_bytes_peak": 81907712,
+          "backlog_peak": {
+            "unconfirmed messages": 19
+          }
+        },
+        {
+          "process": "fleetwire-bridge bridge-2:9090",
+          "cpu_cores_avg": 0.11331914893617022,
+          "cpu_cores_peak": 0.12239999999999981,
+          "rss_bytes_peak": 83869696,
+          "backlog_peak": {
+            "unconfirmed messages": 10
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-1:9090",
+          "cpu_cores_avg": 0.2708936170212765,
+          "cpu_cores_peak": 0.28360000000000013,
+          "rss_bytes_peak": 100474880,
+          "backlog_peak": {
+            "devices with unpublished acks": 3,
+            "kafka records behind": 950
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-2:9090",
+          "cpu_cores_avg": 0.27106382978723403,
+          "cpu_cores_peak": 0.2824000000000001,
+          "rss_bytes_peak": 104521728,
+          "backlog_peak": {
+            "devices with unpublished acks": 1,
+            "kafka records behind": 946
+          }
+        },
+        {
+          "process": "fleetwire-loadgen 172.31.11.53:9466",
+          "cpu_cores_avg": 0.36251063829787233,
+          "cpu_cores_peak": 0.6896000000000001,
+          "rss_bytes_peak": 1648979968
+        },
+        {
+          "process": "prometheus localhost:9090",
+          "cpu_cores_avg": 0.005319148936170213,
+          "cpu_cores_peak": 0.007599999999999998,
+          "rss_bytes_peak": 120078336
+        },
+        {
+          "process": "stack host containerd",
+          "cpu_cores_avg": 0.009166660085883196,
+          "cpu_cores_peak": 0.010001308465519136,
+          "rss_bytes_peak": 37982208
+        },
+        {
+          "process": "stack host containerd-shim",
+          "cpu_cores_avg": 0.009749993000439399,
+          "cpu_cores_peak": 0.01399999891686675,
+          "rss_bytes_peak": 60604416
+        },
+        {
+          "process": "stack host dockerd",
+          "cpu_cores_avg": 0.012624990936466402,
+          "cpu_cores_peak": 0.021999269078684717,
+          "rss_bytes_peak": 64679936
+        },
+        {
+          "process": "stack host grafana",
+          "cpu_cores_avg": 0.003416664213829191,
+          "cpu_cores_peak": 0.005666640273722928,
+          "rss_bytes_peak": 91328512
+        },
+        {
+          "process": "stack host jaeger",
+          "cpu_cores_avg": 0.010874992192797792,
+          "cpu_cores_peak": 0.011999974165255618,
+          "rss_bytes_peak": 270737408
+        },
+        {
+          "process": "stack host kafka-1",
+          "cpu_cores_avg": 0.2892497923463689,
+          "cpu_cores_peak": 0.3349549463936681,
+          "rss_bytes_peak": 737267712
+        },
+        {
+          "process": "stack host kafka-2",
+          "cpu_cores_avg": 0.30866644507373964,
+          "cpu_cores_peak": 0.3727051349426531,
+          "rss_bytes_peak": 734662656
+        },
+        {
+          "process": "stack host kafka-3",
+          "cpu_cores_avg": 0.42191636377115116,
+          "cpu_cores_peak": 0.46634860698082475,
+          "rss_bytes_peak": 753115136
+        },
+        {
+          "process": "stack host mosquitto",
+          "cpu_cores_avg": 0.2386248286902412,
+          "cpu_cores_peak": 0.29303833803971063,
+          "rss_bytes_peak": 589103104
+        },
+        {
+          "process": "stack host postgres",
+          "cpu_cores_avg": 1.0103326080113442,
+          "cpu_cores_peak": 1.120514482162098,
+          "rss_bytes_peak": 824516608
+        },
+        {
+          "process": "stack host toxiproxy",
+          "cpu_cores_avg": 0.27320813719607323,
+          "cpu_cores_peak": 0.35469423902433067,
+          "rss_bytes_peak": 2173476864
+        },
+        {
+          "process": "stack host, all processes",
+          "cpu_cores_avg": 3.5347474623900688,
+          "cpu_cores_peak": 3.691482954623113,
+          "rss_bytes_peak": 7338532864
+        }
+      ],
+      "loadgen_clock_offset": "0s ± 0s"
+    },
+    {
+      "scenario": "mosquitto-restart",
+      "devices": 10000,
+      "readings": 207630,
+      "stored": 207630,
+      "missing": 0,
+      "duplicates": 0,
+      "gap_seqs": 0,
+      "beyond_last_seq": 0,
+      "unrecorded_gap_seqs": 0,
+      "recovery": "1m14s",
+      "wal_sync": "interval",
+      "pass": true,
+      "started": "2026-12-30T21:18:32.298443448Z",
+      "duration": "4m2s",
+      "resources": [
+        {
+          "process": "fleetwire-api api:9090",
+          "cpu_cores_avg": 0.003333333333333316,
+          "cpu_cores_peak": 0.3392000000000002,
+          "rss_bytes_peak": 58826752
+        },
+        {
+          "process": "fleetwire-bridge bridge-1:9090",
+          "cpu_cores_avg": 0.09048484848484849,
+          "cpu_cores_peak": 0.11039999999999964,
+          "rss_bytes_peak": 93519872,
+          "backlog_peak": {
+            "unconfirmed messages": 238
+          }
+        },
+        {
+          "process": "fleetwire-bridge bridge-2:9090",
+          "cpu_cores_avg": 0.08909090909090907,
+          "cpu_cores_peak": 0.11,
+          "rss_bytes_peak": 86294528,
+          "backlog_peak": {
+            "unconfirmed messages": 40
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-1:9090",
+          "cpu_cores_avg": 0.24872727272727269,
+          "cpu_cores_peak": 0.3060000000000002,
+          "rss_bytes_peak": 109383680,
+          "backlog_peak": {
+            "devices with unpublished acks": 858,
+            "kafka records behind": 992
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-2:9090",
+          "cpu_cores_avg": 0.24193939393939404,
+          "cpu_cores_peak": 0.29960000000000037,
+          "rss_bytes_peak": 97947648,
+          "backlog_peak": {
+            "devices with unpublished acks": 1042,
+            "kafka records behind": 570
+          }
+        },
+        {
+          "process": "fleetwire-loadgen 172.31.11.53:9466",
+          "cpu_cores_avg": 0.46842424242424235,
+          "cpu_cores_peak": 0.7980000000000002,
+          "rss_bytes_peak": 2018594816
+        },
+        {
+          "process": "prometheus localhost:9090",
+          "cpu_cores_avg": 0.00612121212121212,
+          "cpu_cores_peak": 0.007600000000000016,
+          "rss_bytes_peak": 126537728
+        },
+        {
+          "process": "stack host containerd",
+          "cpu_cores_avg": 0.009575755095404866,
+          "cpu_cores_peak": 0.01266658439677879,
+          "rss_bytes_peak": 38428672
+        },
+        {
+          "process": "stack host containerd-shim",
+          "cpu_cores_avg": 0.019151510190809733,
+          "cpu_cores_peak": 0.040000605658503746,
+          "rss_bytes_peak": 60780544
+        },
+        {
+          "process": "stack host dockerd",
+          "cpu_cores_avg": 0.05860604542567408,
+          "cpu_cores_peak": 0.16900966935303474,
+          "rss_bytes_peak": 83943424
+        },
+        {
+          "process": "stack host grafana",
+          "cpu_cores_avg": 0.0030909082902889125,
+          "cpu_cores_peak": 0.004666795790217108,
+          "rss_bytes_peak": 91324416
+        },
+        {
+          "process": "stack host jaeger",
+          "cpu_cores_avg": 0.009575755095404866,
+          "cpu_cores_peak": 0.012333468073594228,
+          "rss_bytes_peak": 270757888
+        },
+        {
+          "process": "stack host kafka-1",
+          "cpu_cores_avg": 0.24278781589994872,
+          "cpu_cores_peak": 0.326657824115588,
+          "rss_bytes_peak": 748732416
+        },
+        {
+          "process": "stack host kafka-2",
+          "cpu_cores_avg": 0.2569090243634255,
+          "cpu_cores_peak": 0.35304266517078164,
+          "rss_bytes_peak": 743948288
+        },
+        {
+          "process": "stack host kafka-3",
+          "cpu_cores_avg": 0.33830294267436684,
+          "cpu_cores_peak": 0.46266478861775673,
+          "rss_bytes_peak": 716894208
+        },
+        {
+          "process": "stack host mosquitto",
+          "cpu_cores_avg": 0.33799991244982874,
+          "cpu_cores_peak": 0.6059903652783837,
+          "rss_bytes_peak": 679325696
+        },
+        {
+          "process": "stack host postgres",
+          "cpu_cores_avg": 0.8704240169633208,
+          "cpu_cores_peak": 1.1126655912753727,
+          "rss_bytes_peak": 893882368
+        },
+        {
+          "process": "stack host toxiproxy",
+          "cpu_cores_avg": 0.2936968936223543,
+          "cpu_cores_peak": 0.42698979370566004,
+          "rss_bytes_peak": 2364444672
+        },
+        {
+          "process": "stack host, all processes",
+          "cpu_cores_avg": 3.350605192718089,
+          "cpu_cores_peak": 3.72166306967931,
+          "rss_bytes_peak": 7723552768
+        }
+      ],
+      "loadgen_clock_offset": "0s ± 0s"
+    },
+    {
+      "scenario": "kafka-broker-kill",
+      "devices": 10000,
+      "readings": 216903,
+      "stored": 216903,
+      "missing": 0,
+      "duplicates": 0,
+      "gap_seqs": 0,
+      "beyond_last_seq": 0,
+      "unrecorded_gap_seqs": 0,
+      "recovery": "7s",
+      "wal_sync": "interval",
+      "pass": true,
+      "started": "2026-12-30T21:22:34.74139752Z",
+      "duration": "4m9s",
+      "resources": [
+        {
+          "process": "fleetwire-api api:9090",
+          "cpu_cores_avg": 0.0035555555555555588,
+          "cpu_cores_peak": 0.3779999999999996,
+          "rss_bytes_peak": 57409536
+        },
+        {
+          "process": "fleetwire-bridge bridge-1:9090",
+          "cpu_cores_avg": 0.09668571428571429,
+          "cpu_cores_peak": 0.10879999999999995,
+          "rss_bytes_peak": 79269888,
+          "backlog_peak": {
+            "unconfirmed messages": 1000
+          }
+        },
+        {
+          "process": "fleetwire-bridge bridge-2:9090",
+          "cpu_cores_avg": 0.0968333333333333,
+          "cpu_cores_peak": 0.10920000000000016,
+          "rss_bytes_peak": 79953920,
+          "backlog_peak": {
+            "unconfirmed messages": 1000
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-1:9090",
+          "cpu_cores_avg": 0.26765714285714287,
+          "cpu_cores_peak": 0.3367999999999995,
+          "rss_bytes_peak": 111202304,
+          "backlog_peak": {
+            "devices with unpublished acks": 6,
+            "kafka records behind": 5956
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-2:9090",
+          "cpu_cores_avg": 0.26582857142857147,
+          "cpu_cores_peak": 0.3415999999999997,
+          "rss_bytes_peak": 107347968,
+          "backlog_peak": {
+            "devices with unpublished acks": 10,
+            "kafka records behind": 7656
+          }
+        },
+        {
+          "process": "fleetwire-loadgen 172.31.11.53:9466",
+          "cpu_cores_avg": 0.3466857142857143,
+          "cpu_cores_peak": 0.8148000000000001,
+          "rss_bytes_peak": 1633173504
+        },
+        {
+          "process": "prometheus localhost:9090",
+          "cpu_cores_avg": 0.005388888888888893,
+          "cpu_cores_peak": 0.008000000000000007,
+          "rss_bytes_peak": 129744896
+        },
+        {
+          "process": "stack host containerd",
+          "cpu_cores_avg": 0.009221975688482017,
+          "cpu_cores_peak": 0.01200160251757664,
+          "rss_bytes_peak": 37347328
+        },
+        {
+          "process": "stack host containerd-shim",
+          "cpu_cores_avg": 0.009388637899719643,
+          "cpu_cores_peak": 0.011333188610403644,
+          "rss_bytes_peak": 60755968
+        },
+        {
+          "process": "stack host dockerd",
+          "cpu_cores_avg": 0.015055153081798955,
+          "cpu_cores_peak": 0.023336296626840985,
+          "rss_bytes_peak": 79482880
+        },
+        {
+          "process": "stack host grafana",
+          "cpu_cores_avg": 0.003055473872689825,
+          "cpu_cores_peak": 0.004667117503839144,
+          "rss_bytes_peak": 91373568
+        },
+        {
+          "process": "stack host jaeger",
+          "cpu_cores_avg": 0.011388584434571164,
+          "cpu_cores_peak": 0.017664090542767547,
+          "rss_bytes_peak": 271302656
+        },
+        {
+          "process": "stack host kafka-1",
+          "cpu_cores_avg": 0.3081028745079594,
+          "cpu_cores_peak": 0.3699996486976668,
+          "rss_bytes_peak": 755216384
+        },
+        {
+          "process": "stack host kafka-2",
+          "cpu_cores_avg": 0.24154909815373377,
+          "cpu_cores_peak": 0.7096688992613681,
+          "rss_bytes_peak": 712581120
+        },
+        {
+          "process": "stack host kafka-3",
+          "cpu_cores_avg": 0.4268774770499748,
+          "cpu_cores_peak": 0.5309299687974187,
+          "rss_bytes_peak": 758833152
+        },
+        {
+          "process": "stack host mosquitto",
+          "cpu_cores_avg": 0.21860526707335384,
+          "cpu_cores_peak": 0.25662923996096243,
+          "rss_bytes_peak": 759570432
+        },
+        {
+          "process": "stack host postgres",
+          "cpu_cores_avg": 0.9860847498226253,
+          "cpu_cores_peak": 1.437457028508612,
+          "rss_bytes_peak": 970211328
+        },
+        {
+          "process": "stack host toxiproxy",
+          "cpu_cores_avg": 0.22377179562172025,
+          "cpu_cores_peak": 0.26300027899946266,
+          "rss_bytes_peak": 2306244608
+        },
+        {
+          "process": "stack host, all processes",
+          "cpu_cores_avg": 3.4101310582034947,
+          "cpu_cores_peak": 3.9046168053608317,
+          "rss_bytes_peak": 7983403008
+        }
+      ],
+      "loadgen_clock_offset": "0s ± 0s"
+    },
+    {
+      "scenario": "kafka-outage",
+      "devices": 10000,
+      "readings": 456364,
+      "stored": 456364,
+      "missing": 0,
+      "duplicates": 0,
+      "gap_seqs": 0,
+      "beyond_last_seq": 0,
+      "unrecorded_gap_seqs": 0,
+      "recovery": "4m19s",
+      "wal_sync": "interval",
+      "pass": true,
+      "started": "2026-12-30T21:26:44.169709499Z",
+      "duration": "8m12s",
+      "resources": [
+        {
+          "process": "fleetwire-api api:9090",
+          "cpu_cores_avg": 0.002626506024096394,
+          "cpu_cores_peak": 0.36800000000000016,
+          "rss_bytes_peak": 75239424
+        },
+        {
+          "process": "fleetwire-bridge bridge-1:9090",
+          "cpu_cores_avg": 0.0770602409638554,
+          "cpu_cores_peak": 0.15639999999999987,
+          "rss_bytes_peak": 81043456,
+          "backlog_peak": {
+            "unconfirmed messages": 997
+          }
+        },
+        {
+          "process": "fleetwire-bridge bridge-2:9090",
+          "cpu_cores_avg": 0.07735714285714287,
+          "cpu_cores_peak": 0.14640000000000045,
+          "rss_bytes_peak": 77918208,
+          "backlog_peak": {
+            "unconfirmed messages": 997
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-1:9090",
+          "cpu_cores_avg": 0.23807228915662643,
+          "cpu_cores_peak": 0.3516000000000008,
+          "rss_bytes_peak": 163229696,
+          "backlog_peak": {
+            "devices with unpublished acks": 9,
+            "kafka records behind": 86420
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-2:9090",
+          "cpu_cores_avg": 0.2406506024096386,
+          "cpu_cores_peak": 0.35039999999999966,
+          "rss_bytes_peak": 162840576,
+          "backlog_peak": {
+            "devices with unpublished acks": 1,
+            "kafka records behind": 87361
+          }
+        },
+        {
+          "process": "fleetwire-loadgen 172.31.11.53:9466",
+          "cpu_cores_avg": 0.37159036144578317,
+          "cpu_cores_peak": 0.8211999999999999,
+          "rss_bytes_peak": 1656840192
+        },
+        {
+          "process": "prometheus localhost:9090",
+          "cpu_cores_avg": 0.0064096385542168665,
+          "cpu_cores_peak": 0.008000000000000044,
+          "rss_bytes_peak": 131837952
+        },
+        {
+          "process": "stack host containerd",
+          "cpu_cores_avg": 0.008963852648897128,
+          "cpu_cores_peak": 0.012332350396910533,
+          "rss_bytes_peak": 37371904
+        },
+        {
+          "process": "stack host containerd-shim",
+          "cpu_cores_avg": 0.00906023816125086,
+          "cpu_cores_peak": 0.01299999635436769,
+          "rss_bytes_peak": 61169664
+        },
+        {
+          "process": "stack host dockerd",
+          "cpu_cores_avg": 0.015060236305270711,
+          "cpu_cores_peak": 0.038004963832126606,
+          "rss_bytes_peak": 81219584
+        },
+        {
+          "process": "stack host grafana",
+          "cpu_cores_avg": 0.003132529151496308,
+          "cpu_cores_peak": 0.004666715325574024,
+          "rss_bytes_peak": 91471872
+        },
+        {
+          "process": "stack host jaeger",
+          "cpu_cores_avg": 0.01274698400878113,
+          "cpu_cores_peak": 0.021333703431842717,
+          "rss_bytes_peak": 273104896
+        },
+        {
+          "process": "stack host kafka-1",
+          "cpu_cores_avg": 0.4216866165475799,
+          "cpu_cores_peak": 1.0033330519653012,
+          "rss_bytes_peak": 765571072
+        },
+        {
+          "process": "stack host kafka-2",
+          "cpu_cores_avg": 0.11973490272142426,
+          "cpu_cores_peak": 0.48299595824152186,
+          "rss_bytes_peak": 727351296
+        },
+        {
+          "process": "stack host kafka-3",
+          "cpu_cores_avg": 0.19354210880629494,
+          "cpu_cores_peak": 0.6456612637086458,
+          "rss_bytes_peak": 751345664
+        },
+        {
+          "process": "stack host mosquitto",
+          "cpu_cores_avg": 0.22850595341261143,
+          "cpu_cores_peak": 0.31167053994191274,
+          "rss_bytes_peak": 902955008
+        },
+        {
+          "process": "stack host postgres",
+          "cpu_cores_avg": 1.132505673778269,
+          "cpu_cores_peak": 1.7869998821175743,
+          "rss_bytes_peak": 1148477440
+        },
+        {
+          "process": "stack host toxiproxy",
+          "cpu_cores_avg": 0.22539752063920357,
+          "cpu_cores_peak": 0.28633331444487903,
+          "rss_bytes_peak": 2063171584
+        },
+        {
+          "process": "stack host, all processes",
+          "cpu_cores_avg": 3.2239026172076466,
+          "cpu_cores_peak": 3.9793441783726675,
+          "rss_bytes_peak": 8018317312
+        }
+      ],
+      "loadgen_clock_offset": "0s ± 0s"
+    },
+    {
+      "scenario": "postgres-outage",
+      "devices": 10000,
+      "readings": 466399,
+      "stored": 466399,
+      "missing": 0,
+      "duplicates": 0,
+      "gap_seqs": 0,
+      "beyond_last_seq": 0,
+      "unrecorded_gap_seqs": 0,
+      "recovery": "4m27s",
+      "wal_sync": "interval",
+      "pass": true,
+      "started": "2026-12-30T21:34:56.435741854Z",
+      "duration": "8m26s",
+      "resources": [
+        {
+          "process": "fleetwire-api api:9090",
+          "cpu_cores_avg": 0.0030361445783132993,
+          "cpu_cores_peak": 0.2571999999999992,
+          "rss_bytes_peak": 72548352
+        },
+        {
+          "process": "fleetwire-bridge bridge-1:9090",
+          "cpu_cores_avg": 0.11033734939759034,
+          "cpu_cores_peak": 0.13080000000000042,
+          "rss_bytes_peak": 77787136,
+          "backlog_peak": {
+            "unconfirmed messages": 20
+          }
+        },
+        {
+          "process": "fleetwire-bridge bridge-2:9090",
+          "cpu_cores_avg": 0.11007228915662651,
+          "cpu_cores_peak": 0.13080000000000042,
+          "rss_bytes_peak": 85082112,
+          "backlog_peak": {
+            "unconfirmed messages": 61
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-1:9090",
+          "cpu_cores_avg": 0.2392289156626505,
+          "cpu_cores_peak": 0.32280000000000203,
+          "rss_bytes_peak": 154533888,
+          "backlog_peak": {
+            "devices with unpublished acks": 16,
+            "kafka records behind": 72918
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-2:9090",
+          "cpu_cores_avg": 0.2427228915662651,
+          "cpu_cores_peak": 0.3436000000000013,
+          "rss_bytes_peak": 177586176,
+          "backlog_peak": {
+            "devices with unpublished acks": 12,
+            "kafka records behind": 74468
+          }
+        },
+        {
+          "process": "fleetwire-loadgen 172.31.11.53:9466",
+          "cpu_cores_avg": 0.37503614457831325,
+          "cpu_cores_peak": 0.6280000000000001,
+          "rss_bytes_peak": 1650331648
+        },
+        {
+          "process": "prometheus localhost:9090",
+          "cpu_cores_avg": 0.006650602409638553,
+          "cpu_cores_peak": 0.008400000000000034,
+          "rss_bytes_peak": 132550656
+        },
+        {
+          "process": "stack host containerd",
+          "cpu_cores_avg": 0.009180684508650762,
+          "cpu_cores_peak": 0.01100150950831843,
+          "rss_bytes_peak": 37814272
+        },
+        {
+          "process": "stack host containerd-shim",
+          "cpu_cores_avg": 0.009566225065444495,
+          "cpu_cores_peak": 0.012000236830273955,
+          "rss_bytes_peak": 61452288
+        },
+        {
+          "process": "stack host dockerd",
+          "cpu_cores_avg": 0.01802402103010701,
+          "cpu_cores_peak": 0.05733331784378196,
+          "rss_bytes_peak": 80953344
+        },
+        {
+          "process": "stack host fwupd",
+          "cpu_cores_avg": 0.005277086371114217,
+          "cpu_cores_peak": 0.07233356171932111,
+          "rss_bytes_peak": 168497152
+        },
+        {
+          "process": "stack host grafana",
+          "cpu_cores_avg": 0.003228902163147512,
+          "cpu_cores_peak": 0.004999997473001277,
+          "rss_bytes_peak": 91668480
+        },
+        {
+          "process": "stack host jaeger",
+          "cpu_cores_avg": 0.013132475215786522,
+          "cpu_cores_peak": 0.020666670053245,
+          "rss_bytes_peak": 274194432
+        },
+        {
+          "process": "stack host kafka-1",
+          "cpu_cores_avg": 0.25655314426142956,
+          "cpu_cores_peak": 0.3469891523325893,
+          "rss_bytes_peak": 764403712
+        },
+        {
+          "process": "stack host kafka-2",
+          "cpu_cores_avg": 0.271107300280393,
+          "cpu_cores_peak": 0.3740011808713285,
+          "rss_bytes_peak": 760635392
+        },
+        {
+          "process": "stack host kafka-3",
+          "cpu_cores_avg": 0.29144456465126234,
+          "cpu_cores_peak": 0.5350016892143336,
+          "rss_bytes_peak": 760680448
+        },
+        {
+          "process": "stack host mosquitto",
+          "cpu_cores_avg": 0.23746888670013974,
+          "cpu_cores_peak": 0.2929977203117039,
+          "rss_bytes_peak": 925147136
+        },
+        {
+          "process": "stack host postgres",
+          "cpu_cores_avg": 1.1862841969695161,
+          "cpu_cores_peak": 1.6796751138647925,
+          "rss_bytes_peak": 1059434496
+        },
+        {
+          "process": "stack host toxiproxy",
+          "cpu_cores_avg": 0.2206978724796124,
+          "cpu_cores_peak": 0.2616716732918485,
+          "rss_bytes_peak": 1585102848
+        },
+        {
+          "process": "stack host, all processes",
+          "cpu_cores_avg": 3.442033802200047,
+          "cpu_cores_peak": 3.980084493744396,
+          "rss_bytes_peak": 7691624448
+        }
+      ],
+      "loadgen_clock_offset": "0s ± 0s"
+    },
+    {
+      "scenario": "bridge-kill",
+      "devices": 10000,
+      "readings": 230437,
+      "stored": 230437,
+      "missing": 0,
+      "duplicates": 0,
+      "gap_seqs": 0,
+      "beyond_last_seq": 0,
+      "unrecorded_gap_seqs": 0,
+      "recovery": "1m6s",
+      "wal_sync": "interval",
+      "pass": true,
+      "started": "2026-12-30T21:43:23.375701982Z",
+      "duration": "4m26s",
+      "resources": [
+        {
+          "process": "fleetwire-api api:9090",
+          "cpu_cores_avg": 0.001833333333333403,
+          "cpu_cores_peak": 0.2696000000000004,
+          "rss_bytes_peak": 65228800
+        },
+        {
+          "process": "fleetwire-bridge bridge-1:9090",
+          "cpu_cores_avg": 0.08702702702702715,
+          "cpu_cores_peak": 0.12533842666666667,
+          "rss_bytes_peak": 76201984,
+          "backlog_peak": {
+            "unconfirmed messages": 1000
+          }
+        },
+        {
+          "process": "fleetwire-bridge bridge-2:9090",
+          "cpu_cores_avg": 0.10816216216216212,
+          "cpu_cores_peak": 0.11560000000000059,
+          "rss_bytes_peak": 77139968,
+          "backlog_peak": {
+            "unconfirmed messages": 12
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-1:9090",
+          "cpu_cores_avg": 0.2715135135135136,
+          "cpu_cores_peak": 0.3380000000000018,
+          "rss_bytes_peak": 109076480,
+          "backlog_peak": {
+            "devices with unpublished acks": 31,
+            "kafka records behind": 9396
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-2:9090",
+          "cpu_cores_avg": 0.2668108108108109,
+          "cpu_cores_peak": 0.3248000000000002,
+          "rss_bytes_peak": 119685120,
+          "backlog_peak": {
+            "devices with unpublished acks": 30,
+            "kafka records behind": 8900
+          }
+        },
+        {
+          "process": "fleetwire-loadgen 172.31.11.53:9466",
+          "cpu_cores_avg": 0.3540540540540541,
+          "cpu_cores_peak": 0.7020000000000002,
+          "rss_bytes_peak": 1602543616
+        },
+        {
+          "process": "prometheus localhost:9090",
+          "cpu_cores_avg": 0.006166666666666674,
+          "cpu_cores_peak": 0.008000000000000044,
+          "rss_bytes_peak": 134864896
+        },
+        {
+          "process": "stack host containerd",
+          "cpu_cores_avg": 0.009351311650686298,
+          "cpu_cores_peak": 0.011999984930818922,
+          "rss_bytes_peak": 38850560
+        },
+        {
+          "process": "stack host containerd-shim",
+          "cpu_cores_avg": 0.008918881054122769,
+          "cpu_cores_peak": 0.01199843461222988,
+          "rss_bytes_peak": 61169664
+        },
+        {
+          "process": "stack host dockerd",
+          "cpu_cores_avg": 0.015567501476287014,
+          "cpu_cores_peak": 0.029665884435637006,
+          "rss_bytes_peak": 78761984
+        },
+        {
+          "process": "stack host grafana",
+          "cpu_cores_avg": 0.0034594447725082257,
+          "cpu_cores_peak": 0.005000021906429311,
+          "rss_bytes_peak": 91594752
+        },
+        {
+          "process": "stack host jaeger",
+          "cpu_cores_avg": 0.011135087861510852,
+          "cpu_cores_peak": 0.017667170505513106,
+          "rss_bytes_peak": 269164544
+        },
+        {
+          "process": "stack host kafka-1",
+          "cpu_cores_avg": 0.26967453078193027,
+          "cpu_cores_peak": 0.3160022214008158,
+          "rss_bytes_peak": 766812160
+        },
+        {
+          "process": "stack host kafka-2",
+          "cpu_cores_avg": 0.2803771880468776,
+          "cpu_cores_peak": 0.33905426127201843,
+          "rss_bytes_peak": 760987648
+        },
+        {
+          "process": "stack host kafka-3",
+          "cpu_cores_avg": 0.37843082581765763,
+          "cpu_cores_peak": 0.47005888405704505,
+          "rss_bytes_peak": 753029120
+        },
+        {
+          "process": "stack host mosquitto",
+          "cpu_cores_avg": 0.23324225302145302,
+          "cpu_cores_peak": 0.28333532509566817,
+          "rss_bytes_peak": 1016066048
+        },
+        {
+          "process": "stack host postgres",
+          "cpu_cores_avg": 1.0679414120382034,
+          "cpu_cores_peak": 1.625709096156748,
+          "rss_bytes_peak": 1103912960
+        },
+        {
+          "process": "stack host toxiproxy",
+          "cpu_cores_avg": 0.22178284221251954,
+          "cpu_cores_peak": 0.2453397364714715,
+          "rss_bytes_peak": 1788420096
+        },
+        {
+          "process": "stack host, all processes",
+          "cpu_cores_avg": 3.420147642045515,
+          "cpu_cores_peak": 3.9730038066673807,
+          "rss_bytes_peak": 7885615104
+        }
+      ],
+      "loadgen_clock_offset": "0s ± 0s"
+    },
+    {
+      "scenario": "ingest-kill",
+      "devices": 10000,
+      "readings": 236269,
+      "stored": 236269,
+      "missing": 0,
+      "duplicates": 0,
+      "gap_seqs": 0,
+      "beyond_last_seq": 0,
+      "unrecorded_gap_seqs": 0,
+      "recovery": "1m15s",
+      "wal_sync": "interval",
+      "pass": true,
+      "started": "2026-12-30T21:47:49.95667365Z",
+      "duration": "4m31s",
+      "resources": [
+        {
+          "process": "fleetwire-api api:9090",
+          "cpu_cores_avg": 0.00456410256410264,
+          "cpu_cores_peak": 0.29199999999999937,
+          "rss_bytes_peak": 72040448
+        },
+        {
+          "process": "fleetwire-bridge bridge-1:9090",
+          "cpu_cores_avg": 0.1084736842105263,
+          "cpu_cores_peak": 0.11560000000000002,
+          "rss_bytes_peak": 69914624,
+          "backlog_peak": {
+            "unconfirmed messages": 6
+          }
+        },
+        {
+          "process": "fleetwire-bridge bridge-2:9090",
+          "cpu_cores_avg": 0.10815384615384617,
+          "cpu_cores_peak": 0.11560000000000059,
+          "rss_bytes_peak": 78868480,
+          "backlog_peak": {
+            "unconfirmed messages": 68
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-1:9090",
+          "cpu_cores_avg": 0.21815789473684175,
+          "cpu_cores_peak": 0.32439999999999997,
+          "rss_bytes_peak": 104628224,
+          "backlog_peak": {
+            "devices with unpublished acks": 37,
+            "kafka records behind": 10687
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-2:9090",
+          "cpu_cores_avg": 0.3114210526315787,
+          "cpu_cores_peak": 0.4288000000000011,
+          "rss_bytes_peak": 116756480,
+          "backlog_peak": {
+            "devices with unpublished acks": 329,
+            "kafka records behind": 17985
+          }
+        },
+        {
+          "process": "fleetwire-loadgen 172.31.11.53:9466",
+          "cpu_cores_avg": 0.3616842105263158,
+          "cpu_cores_peak": 0.6976000000000001,
+          "rss_bytes_peak": 1638637568
+        },
+        {
+          "process": "prometheus localhost:9090",
+          "cpu_cores_avg": 0.00635897435897436,
+          "cpu_cores_peak": 0.008399999999999963,
+          "rss_bytes_peak": 137601024
+        },
+        {
+          "process": "stack host containerd",
+          "cpu_cores_avg": 0.009640969160421353,
+          "cpu_cores_peak": 0.01366697466332985,
+          "rss_bytes_peak": 39948288
+        },
+        {
+          "process": "stack host containerd-shim",
+          "cpu_cores_avg": 0.008974306399328388,
+          "cpu_cores_peak": 0.010666233559275417,
+          "rss_bytes_peak": 61116416
+        },
+        {
+          "process": "stack host dockerd",
+          "cpu_cores_avg": 0.01769220404439025,
+          "cpu_cores_peak": 0.04366765075356611,
+          "rss_bytes_peak": 80003072
+        },
+        {
+          "process": "stack host grafana",
+          "cpu_cores_avg": 0.0033333138054648295,
+          "cpu_cores_peak": 0.004666523092372887,
+          "rss_bytes_peak": 91578368
+        },
+        {
+          "process": "stack host jaeger",
+          "cpu_cores_avg": 0.011897366197966776,
+          "cpu_cores_peak": 0.018333370221296445,
+          "rss_bytes_peak": 274395136
+        },
+        {
+          "process": "stack host kafka-1",
+          "cpu_cores_avg": 0.28174193918805807,
+          "cpu_cores_peak": 0.33037710574492823,
+          "rss_bytes_peak": 768729088
+        },
+        {
+          "process": "stack host kafka-2",
+          "cpu_cores_avg": 0.2804598954167254,
+          "cpu_cores_peak": 0.32304325772120734,
+          "rss_bytes_peak": 742883328
+        },
+        {
+          "process": "stack host kafka-3",
+          "cpu_cores_avg": 0.3638953040550527,
+          "cpu_cores_peak": 0.468990236920807,
+          "rss_bytes_peak": 737935360
+        },
+        {
+          "process": "stack host mosquitto",
+          "cpu_cores_avg": 0.24246011803442638,
+          "cpu_cores_peak": 0.28166654751232817,
+          "rss_bytes_peak": 1087533056
+        },
+        {
+          "process": "stack host postgres",
+          "cpu_cores_avg": 1.1114806679945342,
+          "cpu_cores_peak": 1.6316699496953835,
+          "rss_bytes_peak": 1093500928
+        },
+        {
+          "process": "stack host toxiproxy",
+          "cpu_cores_avg": 0.2246140687374762,
+          "cpu_cores_peak": 0.24466705522241705,
+          "rss_bytes_peak": 1464205312
+        },
+        {
+          "process": "stack host, all processes",
+          "cpu_cores_avg": 3.5255690894138705,
+          "cpu_cores_peak": 3.975670858481497,
+          "rss_bytes_peak": 7638544384
+        }
+      ],
+      "loadgen_clock_offset": "0s ± 0s"
+    },
+    {
+      "scenario": "agent-kill",
+      "devices": 10000,
+      "readings": 172165,
+      "stored": 172165,
+      "missing": 0,
+      "duplicates": 0,
+      "gap_seqs": 0,
+      "beyond_last_seq": 0,
+      "unrecorded_gap_seqs": 0,
+      "recovery": "1m2s",
+      "wal_sync": "interval",
+      "pass": true,
+      "started": "2026-12-30T21:52:21.620700945Z",
+      "duration": "3m57s",
+      "resources": [
+        {
+          "process": "fleetwire-api api:9090",
+          "cpu_cores_avg": 0.006312499999999942,
+          "cpu_cores_peak": 0.33000000000000007,
+          "rss_bytes_peak": 73887744
+        },
+        {
+          "process": "fleetwire-bridge bridge-1:9090",
+          "cpu_cores_avg": 0.0869032258064516,
+          "cpu_cores_peak": 0.10919999999999988,
+          "rss_bytes_peak": 78405632,
+          "backlog_peak": {
+            "unconfirmed messages": 6
+          }
+        },
+        {
+          "process": "fleetwire-bridge bridge-2:9090",
+          "cpu_cores_avg": 0.08749999999999981,
+          "cpu_cores_peak": 0.10999999999999886,
+          "rss_bytes_peak": 79953920,
+          "backlog_peak": {
+            "unconfirmed messages": 13
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-1:9090",
+          "cpu_cores_avg": 0.22999999999999993,
+          "cpu_cores_peak": 0.2944,
+          "rss_bytes_peak": 102842368,
+          "backlog_peak": {
+            "devices with unpublished acks": 104,
+            "kafka records behind": 3359
+          }
+        },
+        {
+          "process": "fleetwire-ingest ingest-2:9090",
+          "cpu_cores_avg": 0.23237499999999967,
+          "cpu_cores_peak": 0.3,
+          "rss_bytes_peak": 102469632,
+          "backlog_peak": {
+            "devices with unpublished acks": 356,
+            "kafka records behind": 2770
+          }
+        },
+        {
+          "process": "fleetwire-loadgen 172.31.11.53:9466",
+          "cpu_cores_avg": 0.4411875,
+          "cpu_cores_peak": 0.7687385009199265,
+          "rss_bytes_peak": 1603706880
+        },
+        {
+          "process": "prometheus localhost:9090",
+          "cpu_cores_avg": 0.005562500000000003,
+          "cpu_cores_peak": 0.0071999999999999885,
+          "rss_bytes_peak": 133292032
+        },
+        {
+          "process": "stack host containerd",
+          "cpu_cores_avg": 0.008749975815832468,
+          "cpu_cores_peak": 0.009333271473032229,
+          "rss_bytes_peak": 41811968
+        },
+        {
+          "process": "stack host containerd-shim",
+          "cpu_cores_avg": 0.017187452495385207,
+          "cpu_cores_peak": 0.031001855284328195,
+          "rss_bytes_peak": 61292544
+        },
+        {
+          "process": "stack host dockerd",
+          "cpu_cores_avg": 0.038249894280639074,
+          "cpu_cores_peak": 0.08500187626341513,
+          "rss_bytes_peak": 64950272
+        },
+        {
+          "process": "stack host grafana",
+          "cpu_cores_avg": 0.0034374904990770415,
+          "cpu_cores_peak": 0.004666709262988807,
+          "rss_bytes_peak": 91590656
+        },
+        {
+          "process": "stack host jaeger",
+          "cpu_cores_avg": 0.008624976161320576,
+          "cpu_cores_peak": 0.012666668747800341,
+          "rss_bytes_peak": 273907712
+        },
+        {
+          "process": "stack host kafka-1",
+          "cpu_cores_avg": 0.2310618613652331,
+          "cpu_cores_peak": 0.31366721939012954,
+          "rss_bytes_peak": 730177536
+        },
+        {
+          "process": "stack host kafka-2",
+          "cpu_cores_avg": 0.24368682647093426,
+          "cpu_cores_peak": 0.32701076391900624,
+          "rss_bytes_peak": 759775232
+        },
+        {
+          "process": "stack host kafka-3",
+          "cpu_cores_avg": 0.36099900223034526,
+          "cpu_cores_peak": 0.4949790677807047,
+          "rss_bytes_peak": 764067840
+        },
+        {
+          "process": "stack host mosquitto",
+          "cpu_cores_avg": 0.4111238636896141,
+          "cpu_cores_peak": 0.7157094978005658,
+          "rss_bytes_peak": 1170829312
+        },
+        {
+          "process": "stack host postgres",
+          "cpu_cores_avg": 0.8586226268421889,
+          "cpu_cores_peak": 1.2896302901080612,
+          "rss_bytes_peak": 1134936064
+        },
+        {
+          "process": "stack host toxiproxy",
+          "cpu_cores_avg": 0.25031180816006454,
+          "cpu_cores_peak": 0.3606549663343144,
+          "rss_bytes_peak": 1888485376
+        },
+        {
+          "process": "stack host, all processes",
+          "cpu_cores_avg": 3.278678438019682,
+          "cpu_cores_peak": 3.735641907081149,
+          "rss_bytes_peak": 8159703040
+        }
+      ],
+      "loadgen_clock_offset": "0s ± 0s"
+    }
+  ]
+}

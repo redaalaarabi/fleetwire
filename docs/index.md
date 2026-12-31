@@ -50,6 +50,7 @@ explanation/wal
 explanation/encryption-and-tenancy
 explanation/slos
 explanation/load-generator
+explanation/ten-thousand-devices
 explanation/threat-model
 adr/index
 ```
