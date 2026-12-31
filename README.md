@@ -70,29 +70,29 @@ exact commands, are in [`docs/results/`](docs/results/).
 | ingest SIGKILL, 30 s | 34,626 | 0 | 0 | 26s | PASS |
 | agent SIGKILL (all 2,000 at once) | 28,240 | 0 | 0 | 29s | PASS |
 
-**10,000 devices**, one reading every 10 s each (1,000 readings/s), device
-state on tmpfs (see Limitations,
-[table](docs/results/2026-11-23T164507Z-8ffb129828b1.md)):
+**10,000 devices**, one reading every 10 s each (1,000 readings/s), load
+generator on a second host, both m7i.xlarge (4 vCPU), device state on tmpfs.
+Recovery is the range over three runs
+([1](docs/results/2026-12-30T210745Z-1c066493a205.md),
+[2](docs/results/2026-12-30T215702Z-1c066493a205.md),
+[3](docs/results/2026-12-30T225242Z-1c066493a205.md)):
 
-| Scenario | Readings | Missing | Duplicates | Recovery | Result |
-|---|---:|---:|---:|---:|---|
-| network cut, 60 s | 805,536 | 0 | 0 | > 10m | PASS |
-| network degraded, 120 s | 843,254 | 0 | 0 | > 10m | PASS |
-| Mosquitto restart | 730,269 | 0 | 0 | > 10m | PASS |
-| one Kafka broker killed, 60 s | 781,093 | 0 | 0 | > 10m | PASS |
-| all Kafka brokers stopped, 60 s | 797,762 | 0 | 0 | > 10m | PASS |
-| PostgreSQL killed, 60 s | 787,799 | 0 | 0 | > 10m | PASS |
-| bridge SIGKILL, 30 s | 751,169 | 0 | 0 | > 10m | PASS |
-| ingest SIGKILL, 30 s | 751,241 | 0 | 0 | > 10m | PASS |
-| agent SIGKILL (all 10,000 at once) | 698,046 | 0 | 0 | > 10m | PASS |
+| Scenario | Missing | Duplicates | Recovery | Result |
+|---|---:|---:|---:|---|
+| network cut, 60 s | 0 | 0 | 1m18s to 2m0s | PASS |
+| network degraded, 120 s | 0 | 0 | 7s to 9s | PASS |
+| Mosquitto restart | 0 | 0 | 1m14s to 1m20s | PASS |
+| one Kafka broker killed, 60 s | 0 | 0 | 7s to 1m43s | PASS |
+| all Kafka brokers stopped, 60 s | 0 | 0 | 3m39s to 4m19s | PASS |
+| PostgreSQL killed, 60 s | 0 | 0 | 3m47s to 4m41s | PASS |
+| bridge SIGKILL, 30 s | 0 | 0 | 1m6s to 1m57s | PASS |
+| ingest SIGKILL, 30 s | 0 | 0 | 1m5s to 1m19s | PASS |
+| agent SIGKILL (all 10,000 at once) | 0 | 0 | 1m2s to 1m8s | PASS |
 
-Every reading was stored exactly once, but not on time. The host was
-saturated (load average 100 to 115 on its 4 vCPUs through the suite), and
-no scenario met the recovery rule within the runner's 10-minute wait
-("> 10m"). The rate is not the limit: the throughput search below kept up
-with 2,000 batches/s from 2,000 devices. The cost is in the number of
-devices, each with its own TLS connection, local log and state file, all
-on the same 4 vCPUs as the stack.
+An earlier run in November missed the 10-minute limit in every scenario. Moving
+the load generator was meant to explain it, but one-host control runs recover
+too, so the cause is still unknown. The
+[analysis](docs/explanation/ten-thousand-devices.md) has the evidence.
 
 **Power loss on Ubuntu Core 24**: 10 hard resets (QMP `system_reset`) of
 an Ubuntu Core 24 VM (Canonical's signed `ubuntu-core-24-amd64` model)
@@ -107,8 +107,8 @@ same device had first been refreshed from v0.1.1, which moved its state to
 | Target | Measured |
 |---|---|
 | Correctness: 0 missing, 0 duplicates in every failure scenario | Met: 9 of 9 at 2,000 devices, 9 of 9 at 10,000, and 10 power cuts on Ubuntu Core 24 |
-| Scale: 10,000 devices, one reading every 10 s, on one dev VM | All 10,000 ran and every reading was stored once, with the devices' state on tmpfs; on time only up to fewer devices (see above) |
-| Latency: p99 from collection to commit under 5 s at normal load | Met: p99 2.49 s from 250 to 1,500 batches/s in the throughput search, most of it the agent's own 1 s batch wait and 1 s fsync interval; 4.48 s at 2,000/s. Not met at 10,000 devices on this host |
+| Scale: 10,000 devices, one reading every 10 s, on one 4 vCPU host | Met: every reading stored once and recovery within 10 minutes, with the devices' state on tmpfs on a second host (see above) |
+| Latency: p99 from collection to commit under 5 s at normal load | Met: p99 2.49 s from 250 to 1,500 batches/s in the throughput search, most of it the agent's own 1 s batch wait and 1 s fsync interval; 4.48 s at 2,000/s. At 10,000 devices p99 ranged from 3.3 to 29.7 s between faults, so not reliably met |
 | Throughput: highest rate before the lag keeps growing | At least 2,000 batches/s of one reading, the highest step tried; in batches of 64, 32,000 readings/s ([table](docs/results/2026-11-23T185446Z-8ffb129828b1-throughput.md)) |
 | Agent: under 30 MB RSS, binary under 20 MB | 16.9 to 19.3 MB RSS (the snap daemon on Ubuntu Core 24, first 7 minutes); binary 16.3 MB, snap 5.2 MB |
 
@@ -162,16 +162,10 @@ how to check the signatures.
 
 ## Limitations
 
-- **10,000 devices are more than the test host serves on time.** Every
-  reading was stored once, but with the load generator, the stack and the
-  observability tools on 4 vCPUs, no failure scenario got back to a p99
-  under 5 s within 10 minutes. Even that needs the devices' state on tmpfs:
-  each simulated device fsyncs its local log and state file, as a real
-  device does on its own disk, and on one machine those fsyncs, about 3,000
-  a second, share the disk with PostgreSQL's commits. On the earlier
-  UpCloud test VM, with the state on disk, ingest stored about 770 of the
-  1,000 readings/s offered. The tmpfs runs do not test power loss; the
-  power-off test does.
+- **At 10,000 devices the 4 vCPU stack host is close to its limit.** Recovery
+  stays within 10 minutes, but p99 delay is not reliably under 5 s even without
+  a fault. The runs keep the devices' state on tmpfs, so they do not test power
+  loss; the power-off test does.
 - **Ubuntu Core ran under QEMU without KVM.** The power-off test used a
   real Ubuntu Core 24 image, but under software emulation on a cloud host
   without `/dev/kvm`, not on device hardware. Core's first boot needs an
