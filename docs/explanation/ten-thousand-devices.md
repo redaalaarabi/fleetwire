@@ -56,9 +56,10 @@ window before the PostgreSQL scenario was not investigated.
 
 ## Controls: the hypothesis does not hold
 
-If sharing a host were the cause, putting everything back on one new host should
-bring the failure back. It did not. Each row below is a single run of a subset
-of the scenarios, so read them as direction, not as precise figures.
+If sharing a host were the cause, putting everything back on one host should bring
+the failure back. It did not. Each row below is a single run of a subset of the
+scenarios, so read them as direction, not as precise figures. The m7i.xlarge rows
+ran on the former stack host after a reset ([tables](../results/2026-12-31T002800Z-controls.md)).
 
 | Host and setup | Commit | network cut | bridge SIGKILL | ingest SIGKILL |
 |---|---|---:|---:|---:|
@@ -73,10 +74,12 @@ Its log was not kept.
 
 ## What we know
 
-- On new hosts, 10,000 devices recover within the limit, on one host or two.
-- A second host shortens recovery after a bridge or ingest kill.
-- Docker's userland proxy made recovery roughly two to three times slower in one
-  comparison. Turn it off (`"userland-proxy": false`) for load tests.
+- On the hosts used here, 10,000 devices recover within the limit, on one host or two.
+- On m7i.xlarge, the two-host runs recovered sooner after a bridge or ingest
+  kill (1m5s to 1m57s) than the one-host controls (1m38s to 2m40s). The single
+  m7i-flex.xlarge control did not show this.
+- Turning on Docker's userland proxy made recovery 1.8 to 3.2 times slower in
+  one comparison. Turn it off (`"userland-proxy": false`) for load tests.
 - The November failure was not reproduced by the old code, the flex instance
   type, or sharing one host.
 
