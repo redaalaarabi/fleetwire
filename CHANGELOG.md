@@ -11,7 +11,7 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Go modules: OpenTelemetry 1.48.0, which fixes the advisories open against
   the OTLP trace exporters, pgx 5.14.1, franz-go 1.22.5 and golang.org/x/net
   0.65.0.
-- The Compose stack runs Kafka 4.4.0, Grafana 13.4.1 and Jaeger 2.23.0.
+- The Compose stack runs Kafka 4.4.0 and Grafana 13.4.1.
 - The charms use ops 3.10.0, and the Mosquitto charm and bundle use
   Mosquitto 2.1.4, the version the Compose stack already ran.
 
