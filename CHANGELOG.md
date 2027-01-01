@@ -6,6 +6,15 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Go modules: OpenTelemetry 1.48.0, which fixes the advisories open against
+  the OTLP trace exporters, pgx 5.14.1, franz-go 1.22.5 and golang.org/x/net
+  0.65.0.
+- The Compose stack runs Kafka 4.4.0, Grafana 13.4.1 and Jaeger 2.23.0.
+- The charms use ops 3.10.0, and the Mosquitto charm and bundle use
+  Mosquitto 2.1.4, the version the Compose stack already ran.
+
 ## [0.2.1] - 2026-12-30
 
 A patch release for a shutdown hang in `fleetwire-ingest`. No migrations.
@@ -307,6 +316,6 @@ The first release.
 
 [Unreleased]: https://github.com/redaalaarabi/fleetwire/compare/v0.2.1...HEAD
 [0.2.1]: https://github.com/redaalaarabi/fleetwire/compare/v0.2.0...v0.2.1
-[0.2.0]: https://github.com/Ai-assistant-KIRA/fleetwire/compare/v0.1.1...v0.2.0
-[0.1.1]: https://github.com/Ai-assistant-KIRA/fleetwire/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/Ai-assistant-KIRA/fleetwire/releases/tag/v0.1.0
+[0.2.0]: https://github.com/redaalaarabi/fleetwire/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/redaalaarabi/fleetwire/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/redaalaarabi/fleetwire/releases/tag/v0.1.0
