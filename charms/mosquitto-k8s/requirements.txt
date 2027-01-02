@@ -4,7 +4,7 @@
 # from ops==3.10.0 and cosl==1.11.3.
 annotated-types==0.8.0    # via pydantic
 cosl==1.11.3
-diskcache==5.6.3          # via cosl
+diskcache==5.6.4          # via cosl
 opentelemetry-api==1.45.2  # via ops
 ops==3.10.0               # via cosl
 pydantic==2.14.4          # via cosl
