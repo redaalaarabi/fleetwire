@@ -9,7 +9,7 @@ opentelemetry-api==1.45.2  # via ops
 ops==3.10.0               # via cosl
 pydantic==2.14.4          # via cosl
 pydantic-core==2.50.5     # via pydantic
-pyyaml==6.0.4             # via cosl, ops
+pyyaml==6.0.5             # via cosl, ops
 tenacity==9.2.1           # via cosl
 typing-extensions==4.16.0  # via cosl, opentelemetry-api, pydantic, pydantic-core, typing-inspection
 typing-inspection==0.4.5  # via pydantic
